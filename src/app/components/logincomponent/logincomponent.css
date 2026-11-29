@@ -16,3 +16,11 @@
   display: grid;
   gap: 12px;
 }
+
+.login-card__terminos {
+  margin-bottom: 4px;
+}
+
+.login-card__terminos-error {
+  margin: 4px 0 0 8px;
+}
