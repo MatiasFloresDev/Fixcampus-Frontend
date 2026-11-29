@@ -1,16 +1,54 @@
 <section class="container">
-  <h2>Usuarios por rol</h2>
+  <h2>{{ idioma.traducir('Usuarios por rol') }}</h2>
   <p class="grafico-leyenda">
-    Proporción de cuentas registradas en FixCampus distribuidas según su rol asignado.
+    {{
+      idioma.traducir(
+        'Proporción de cuentas registradas en FixCampus distribuidas según su rol asignado.'
+      )
+    }}
   </p>
 
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error estado-texto" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error estado-texto" role="alert">
+      {{ idioma.traducir(mensaje) }}
+    </p>
   }
 
   @if (lista.length > 0) {
     <div class="grafico">
-      <canvas baseChart [type]="chartType" [data]="chartData" [options]="chartOptions"></canvas>
+      <canvas
+        role="img"
+        [attr.aria-label]="idioma.traducir('Usuarios por rol')"
+        aria-describedby="datos-reporte04"
+        baseChart
+        [type]="chartType"
+        [data]="chartData"
+        [options]="chartOptions"
+      ></canvas>
+    </div>
+
+    <div class="fc-datos-grafico" id="datos-reporte04">
+      <table>
+        <caption>
+          {{
+            idioma.traducir('Datos del gráfico')
+          }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ idioma.traducir('Rol') }}</th>
+            <th scope="col">{{ idioma.traducir('Cantidad') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of lista; track $index) {
+            <tr>
+              <td>{{ idioma.traducir(item.rol) }}</td>
+              <td>{{ item.cantidad }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
     </div>
   }
 </section>

@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -36,6 +37,7 @@ export class Rupdatecomponent implements OnInit {
   ];
 
   constructor(
+    public idioma: Idiomaservice,
     private fb: FormBuilder,
     private service: Rolservice,
     private router: Router,
@@ -53,7 +55,7 @@ export class Rupdatecomponent implements OnInit {
     this.id = Number(this.route.snapshot.paramMap.get('id'));
     if (!Number.isInteger(this.id) || this.id <= 0) {
       this.cargando = false;
-      this.mensaje = 'El ID del registro no es válido.';
+      this.mensaje = this.idioma.traducir('El ID del registro no es válido.');
       return;
     }
     this.service.buscarPorId(this.id).subscribe({
@@ -68,7 +70,7 @@ export class Rupdatecomponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-        this.mensaje = 'No se pudo cargar el registro.';
+        this.mensaje = this.idioma.traducir('No se pudo cargar el registro.');
         this.cdr.markForCheck();
       },
     });
@@ -77,7 +79,7 @@ export class Rupdatecomponent implements OnInit {
   guardar(): void {
     if (this.guardando || !this.encontrado) return;
     if (this.form.invalid) {
-      this.mensaje = 'Revise los campos del formulario.';
+      this.mensaje = this.idioma.traducir('Revise los campos del formulario.');
       return;
     }
     const dto: RolDTOInsert = {
@@ -93,7 +95,7 @@ export class Rupdatecomponent implements OnInit {
       },
       error: () => {
         this.guardando = false;
-        this.mensaje = 'No se pudo guardar el rol.';
+        this.mensaje = this.idioma.traducir('No se pudo guardar el rol.');
         this.cdr.markForCheck();
       },
     });

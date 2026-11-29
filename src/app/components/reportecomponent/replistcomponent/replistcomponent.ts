@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
@@ -18,7 +19,14 @@ import { CategoriaDTOList } from '../../../models/CategoriaDTOList';
   styleUrl: './replistcomponent.css',
 })
 export class Replistcomponent implements OnInit {
-  displayedColumns: string[] = ['idReporte', 'titulo', 'categoria', 'prioridad', 'estado', 'acciones'];
+  displayedColumns: string[] = [
+    'idReporte',
+    'titulo',
+    'categoria',
+    'prioridad',
+    'estado',
+    'acciones',
+  ];
   dataSource = new MatTableDataSource<ReporteDTOList>([]);
   categorias: CategoriaDTOList[] = [];
   cargando = true;
@@ -33,6 +41,7 @@ export class Replistcomponent implements OnInit {
   }
 
   constructor(
+    public idioma: Idiomaservice,
     private service: Reporteservice,
     private categoriaService: Categoriaservice,
     private loginService: Loginservice,
@@ -55,7 +64,9 @@ export class Replistcomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeCategorias = 'No se pudieron cargar los nombres de las categorías.';
+        this.mensajeCategorias = this.idioma.traducir(
+          'No se pudieron cargar los nombres de las categorías.',
+        );
         this.cdr.markForCheck();
       },
     });
@@ -72,7 +83,7 @@ export class Replistcomponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-        this.mensaje = 'No se pudieron cargar los reportes.';
+        this.mensaje = this.idioma.traducir('No se pudieron cargar los reportes.');
         this.cdr.markForCheck();
       },
     });
@@ -80,7 +91,7 @@ export class Replistcomponent implements OnInit {
 
   nombreCategoria(id: number): string {
     const categoria = this.categorias.find((categoria) => categoria.idCategoria === id);
-    return categoria?.nombre || 'Categoría no disponible';
+    return categoria?.nombre || this.idioma.traducir('Categoría no disponible');
   }
 
   eliminar(registro: ReporteDTOList): void {
@@ -88,7 +99,9 @@ export class Replistcomponent implements OnInit {
       return;
     }
     const confirmado = confirm(
-      '¿Eliminar este reporte y sus datos asociados? Esta acción no se puede deshacer.',
+      this.idioma.traducir(
+        '¿Eliminar este reporte y sus datos asociados? Esta acción no se puede deshacer.',
+      ),
     );
     if (!confirmado) {
       return;
@@ -102,7 +115,7 @@ export class Replistcomponent implements OnInit {
       },
       error: () => {
         this.eliminando = false;
-        this.mensaje = 'No se pudo eliminar el reporte.';
+        this.mensaje = this.idioma.traducir('No se pudo eliminar el reporte.');
         this.cdr.markForCheck();
       },
     });

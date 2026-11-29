@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../services/idiomaservice';
 import { ChangeDetectorRef, Component, effect, OnDestroy, OnInit } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
@@ -18,6 +19,7 @@ export class Menucomponent implements OnInit, OnDestroy {
   private navSub?: Subscription;
 
   constructor(
+    public idioma: Idiomaservice,
     private readonly loginService: Loginservice,
     private readonly router: Router,
     private readonly cdr: ChangeDetectorRef,
@@ -49,7 +51,10 @@ export class Menucomponent implements OnInit, OnDestroy {
   }
 
   get roles(): string {
-    return this.loginService.getRoles().join(', ');
+    return this.loginService
+      .getRoles()
+      .map((rol) => this.idioma.traducir(rol))
+      .join(', ');
   }
 
   get esAdmin(): boolean {

@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -16,7 +17,14 @@ import { Loginservice } from '../../../services/loginservice';
 @Component({
   selector: 'app-comlistcomponent',
   standalone: true,
-  imports: [DatePipe, RouterLink, MatTableModule, MatPaginatorModule, MatButtonModule, MatIconModule],
+  imports: [
+    DatePipe,
+    RouterLink,
+    MatTableModule,
+    MatPaginatorModule,
+    MatButtonModule,
+    MatIconModule,
+  ],
   templateUrl: './comlistcomponent.html',
   styleUrl: './comlistcomponent.css',
 })
@@ -37,6 +45,7 @@ export class Comlistcomponent implements OnInit {
   }
 
   constructor(
+    public idioma: Idiomaservice,
     private service: Comentarioservice,
     private reporteService: Reporteservice,
     private usuarioService: Usuarioservice,
@@ -70,7 +79,7 @@ export class Comlistcomponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-        this.mensaje = 'No se pudieron cargar los registros de comentarios.';
+        this.mensaje = this.idioma.traducir('No se pudieron cargar los registros de comentarios.');
         this.cdr.markForCheck();
       },
     });
@@ -83,7 +92,9 @@ export class Comlistcomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeReportes = 'No se pudieron cargar los títulos de los reportes.';
+        this.mensajeReportes = this.idioma.traducir(
+          'No se pudieron cargar los títulos de los reportes.',
+        );
         this.cdr.markForCheck();
       },
     });
@@ -95,7 +106,7 @@ export class Comlistcomponent implements OnInit {
           this.cdr.markForCheck();
         },
         error: () => {
-          this.mensajeUsuarios = 'No se pudieron cargar los autores.';
+          this.mensajeUsuarios = this.idioma.traducir('No se pudieron cargar los autores.');
           this.cdr.markForCheck();
         },
       });
@@ -104,17 +115,21 @@ export class Comlistcomponent implements OnInit {
 
   nombreReporte(id: number): string {
     const reporte = this.reportes.find((reporte) => reporte.idReporte === id);
-    return reporte ? reporte.titulo : 'Reporte no disponible';
+    return reporte ? reporte.titulo : this.idioma.traducir('Reporte no disponible');
   }
 
   nombreUsuario(id: number): string {
     const usuario = this.usuarios.find((usuario) => usuario.idUsuario === id);
-    return usuario ? `${usuario.nombre} ${usuario.apellido}` : 'No disponible';
+    return usuario
+      ? `${usuario.nombre} ${usuario.apellido}`
+      : this.idioma.traducir('No disponible');
   }
 
   eliminar(registro: ComentarioDTOList): void {
     if (this.eliminando) return;
-    const confirmado = confirm('¿Eliminar este comentario? Esta acción no se puede deshacer.');
+    const confirmado = confirm(
+      this.idioma.traducir('¿Eliminar este comentario? Esta acción no se puede deshacer.'),
+    );
     if (!confirmado) {
       return;
     }
@@ -127,7 +142,7 @@ export class Comlistcomponent implements OnInit {
       },
       error: () => {
         this.eliminando = false;
-        this.mensaje = 'No se pudo eliminar el comentario.';
+        this.mensaje = this.idioma.traducir('No se pudo eliminar el comentario.');
         this.cdr.markForCheck();
       },
     });

@@ -1,54 +1,58 @@
 <section class="comentario-lista">
   <div class="comentario-lista__cabecera">
-    <h1>Listado de comentarios</h1>
-    <a mat-flat-button routerLink="/comentarios/insertar">Registrar comentario</a>
+    <h1>{{ idioma.traducir('Listado de comentarios') }}</h1>
+    <a mat-flat-button routerLink="/comentarios/insertar">{{
+      idioma.traducir('Registrar comentario')
+    }}</a>
   </div>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
   @if (mensajeReportes) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensajeReportes }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensajeReportes) }}</p>
   }
   @if (mensajeUsuarios) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensajeUsuarios }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensajeUsuarios) }}</p>
   }
   @if (cargando) {
-    <p role="status">Cargando registros…</p>
+    <p role="status">{{ idioma.traducir('Cargando registros…') }}</p>
   } @else if (dataSource.data.length > 0) {
     <div class="comentario-lista__tabla">
       <table mat-table [dataSource]="dataSource">
         <ng-container matColumnDef="idComentario">
-          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('ID') }}</th>
           <td mat-cell *matCellDef="let registro">{{ registro.idComentario }}</td>
         </ng-container>
         <ng-container matColumnDef="reporteId">
-          <th mat-header-cell *matHeaderCellDef>Reporte</th>
+          <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('Reporte') }}</th>
           <td mat-cell *matCellDef="let registro">{{ nombreReporte(registro.reporteId) }}</td>
         </ng-container>
         @if (esAdmin) {
           <ng-container matColumnDef="usuarioId">
-            <th mat-header-cell *matHeaderCellDef>Autor</th>
+            <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('Autor') }}</th>
             <td mat-cell *matCellDef="let registro">{{ nombreUsuario(registro.usuarioId) }}</td>
           </ng-container>
         }
         <ng-container matColumnDef="textoComentario">
-          <th mat-header-cell *matHeaderCellDef>Comentario</th>
+          <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('Comentario') }}</th>
           <td mat-cell *matCellDef="let registro">{{ registro.textoComentario }}</td>
         </ng-container>
         <ng-container matColumnDef="fechaComentario">
-          <th mat-header-cell *matHeaderCellDef>Fecha</th>
+          <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('Fecha') }}</th>
           <td mat-cell *matCellDef="let registro">
-            {{ registro.fechaComentario | date: 'dd/MM/yyyy HH:mm' }}
+            {{ idioma.traducir(registro.fechaComentario | date: 'dd/MM/yyyy HH:mm') }}
           </td>
         </ng-container>
         <ng-container matColumnDef="acciones">
-          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+          <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('Acciones') }}</th>
           <td mat-cell *matCellDef="let registro">
             <div class="comentario-lista__acciones">
               <a
                 mat-icon-button
                 [routerLink]="['/comentarios/detalle', registro.idComentario]"
-                [attr.aria-label]="'Ver detalle del registro ' + registro.idComentario"
+                [attr.aria-label]="
+                  idioma.traducir('Ver detalle del registro ') + registro.idComentario
+                "
               >
                 <mat-icon>visibility</mat-icon>
               </a>
@@ -56,7 +60,7 @@
                 <a
                   mat-icon-button
                   [routerLink]="['/comentarios/editar', registro.idComentario]"
-                  [attr.aria-label]="'Editar registro ' + registro.idComentario"
+                  [attr.aria-label]="idioma.traducir('Editar registro ') + registro.idComentario"
                 >
                   <mat-icon>edit</mat-icon>
                 </a>
@@ -68,7 +72,7 @@
                   class="comentario-lista__eliminar"
                   (click)="eliminar(registro)"
                   [disabled]="eliminando"
-                  [attr.aria-label]="'Eliminar registro ' + registro.idComentario"
+                  [attr.aria-label]="idioma.traducir('Eliminar registro ') + registro.idComentario"
                 >
                   <mat-icon>delete</mat-icon>
                 </button>
@@ -83,10 +87,10 @@
         [pageSize]="8"
         [pageSizeOptions]="[5, 8, 10, 20]"
         showFirstLastButtons
-        aria-label="Seleccionar página"
+        [attr.aria-label]="idioma.traducir('Seleccionar página')"
       ></mat-paginator>
     </div>
   } @else if (!mensaje) {
-    <p>No hay registros de comentarios disponibles.</p>
+    <p>{{ idioma.traducir('No hay registros de comentarios disponibles.') }}</p>
   }
 </section>

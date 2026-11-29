@@ -1,16 +1,56 @@
 <section class="container">
-  <h2>Incidencias por usuario y mes</h2>
+  <h2>{{ idioma.traducir('Incidencias por usuario y mes') }}</h2>
   <p class="grafico-leyenda">
-    Cantidad de incidencias reportadas por cada usuario según el mes y año de registro.
+    {{
+      idioma.traducir(
+        'Cantidad de incidencias reportadas por cada usuario según el mes y año de registro.'
+      )
+    }}
   </p>
 
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error estado-texto" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error estado-texto" role="alert">
+      {{ idioma.traducir(mensaje) }}
+    </p>
   }
 
   @if (lista.length > 0) {
     <div class="grafico">
-      <canvas baseChart [type]="chartType" [data]="chartData" [options]="chartOptions"></canvas>
+      <canvas
+        role="img"
+        [attr.aria-label]="idioma.traducir('Incidencias por usuario y mes')"
+        aria-describedby="datos-reporte02"
+        baseChart
+        [type]="chartType"
+        [data]="chartData"
+        [options]="chartOptions"
+      ></canvas>
+    </div>
+
+    <div class="fc-datos-grafico" id="datos-reporte02">
+      <table>
+        <caption>
+          {{
+            idioma.traducir('Datos del gráfico')
+          }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ idioma.traducir('Usuario') }}</th>
+            <th scope="col">{{ idioma.traducir('Periodo') }}</th>
+            <th scope="col">{{ idioma.traducir('Cantidad') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of lista; track $index) {
+            <tr>
+              <td>{{ idioma.traducir(item.nombre + ' ' + item.apellido) }}</td>
+              <td>{{ idioma.traducir(item.mes + '/' + item.anio) }}</td>
+              <td>{{ item.cantidad }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
     </div>
   }
 </section>

@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -20,6 +21,7 @@ export class Cinsertcomponent {
   mensaje = '';
 
   constructor(
+    public idioma: Idiomaservice,
     private fb: FormBuilder,
     private service: Categoriaservice,
     private router: Router,
@@ -34,7 +36,7 @@ export class Cinsertcomponent {
   guardar(): void {
     if (this.guardando) return;
     if (this.form.invalid) {
-      this.mensaje = 'Revise los campos del formulario.';
+      this.mensaje = this.idioma.traducir('Revise los campos del formulario.');
       return;
     }
     const dto: CategoriaDTOInsert = {
@@ -49,7 +51,7 @@ export class Cinsertcomponent {
       },
       error: () => {
         this.guardando = false;
-        this.mensaje = 'No se pudo guardar la categoría.';
+        this.mensaje = this.idioma.traducir('No se pudo guardar la categoría.');
         this.cdr.markForCheck();
       },
     });

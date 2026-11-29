@@ -1,49 +1,55 @@
 <section class="recomendacion-lista">
   <div class="recomendacion-lista__cabecera">
-    <h1>Listado de recomendaciones</h1>
-    <a mat-flat-button routerLink="/recomendaciones/insertar">Registrar recomendación</a>
+    <h1>{{ idioma.traducir('Listado de recomendaciones') }}</h1>
+    <a mat-flat-button routerLink="/recomendaciones/insertar">{{
+      idioma.traducir('Registrar recomendación')
+    }}</a>
   </div>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
   @if (mensajeReportes) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensajeReportes }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensajeReportes) }}</p>
   }
   @if (cargando) {
-    <p role="status">Cargando registros…</p>
+    <p role="status">{{ idioma.traducir('Cargando registros…') }}</p>
   } @else if (dataSource.data.length > 0) {
     <div class="recomendacion-lista__tabla">
       <table mat-table [dataSource]="dataSource">
         <ng-container matColumnDef="idRecomendacion">
-          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('ID') }}</th>
           <td mat-cell *matCellDef="let registro">{{ registro.idRecomendacion }}</td>
         </ng-container>
         <ng-container matColumnDef="reporteId">
-          <th mat-header-cell *matHeaderCellDef>Reporte</th>
+          <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('Reporte') }}</th>
           <td mat-cell *matCellDef="let registro">{{ nombreReporte(registro.reporteId) }}</td>
         </ng-container>
         <ng-container matColumnDef="tituloSugerido">
-          <th mat-header-cell *matHeaderCellDef>Título sugerido</th>
+          <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('Título sugerido') }}</th>
           <td mat-cell *matCellDef="let registro">{{ registro.tituloSugerido }}</td>
         </ng-container>
         <ng-container matColumnDef="prioridadSugerida">
-          <th mat-header-cell *matHeaderCellDef>Prioridad</th>
-          <td mat-cell *matCellDef="let registro">{{ registro.prioridadSugerida }}</td>
+          <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('Prioridad') }}</th>
+          <td mat-cell *matCellDef="let registro">
+            {{ idioma.traducir(registro.prioridadSugerida) }}
+          </td>
         </ng-container>
         <ng-container matColumnDef="fechaRecomendacion">
-          <th mat-header-cell *matHeaderCellDef>Fecha</th>
+          <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('Fecha') }}</th>
           <td mat-cell *matCellDef="let registro">
-            {{ registro.fechaRecomendacion | date: 'dd/MM/yyyy HH:mm' }}
+            {{ idioma.traducir(registro.fechaRecomendacion | date: 'dd/MM/yyyy HH:mm') }}
           </td>
         </ng-container>
         <ng-container matColumnDef="acciones">
-          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+          <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('Acciones') }}</th>
           <td mat-cell *matCellDef="let registro">
             <div class="recomendacion-lista__acciones">
               <a
                 mat-icon-button
                 [routerLink]="['/recomendaciones/detalle', registro.idRecomendacion]"
-                [attr.aria-label]="'Ver detalle del registro ' + registro.idRecomendacion"
+                [attr.aria-label]="
+                  idioma.traducir('Ver detalle del registro ') + registro.idRecomendacion
+                "
               >
                 <mat-icon>visibility</mat-icon>
               </a>
@@ -51,7 +57,7 @@
                 <a
                   mat-icon-button
                   [routerLink]="['/recomendaciones/editar', registro.idRecomendacion]"
-                  [attr.aria-label]="'Editar registro ' + registro.idRecomendacion"
+                  [attr.aria-label]="idioma.traducir('Editar registro ') + registro.idRecomendacion"
                 >
                   <mat-icon>edit</mat-icon>
                 </a>
@@ -61,7 +67,9 @@
                   class="recomendacion-lista__eliminar"
                   (click)="eliminar(registro)"
                   [disabled]="eliminando"
-                  [attr.aria-label]="'Eliminar registro ' + registro.idRecomendacion"
+                  [attr.aria-label]="
+                    idioma.traducir('Eliminar registro ') + registro.idRecomendacion
+                  "
                 >
                   <mat-icon>delete</mat-icon>
                 </button>
@@ -76,10 +84,10 @@
         [pageSize]="8"
         [pageSizeOptions]="[5, 8, 10, 20]"
         showFirstLastButtons
-        aria-label="Seleccionar página"
+        [attr.aria-label]="idioma.traducir('Seleccionar página')"
       ></mat-paginator>
     </div>
   } @else if (!mensaje) {
-    <p>No hay registros de recomendaciones disponibles.</p>
+    <p>{{ idioma.traducir('No hay registros de recomendaciones disponibles.') }}</p>
   }
 </section>

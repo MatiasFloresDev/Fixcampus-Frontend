@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -36,6 +37,7 @@ export class Usuupdatecomponent implements OnInit {
   mensajeRoles = '';
 
   constructor(
+    public idioma: Idiomaservice,
     private fb: FormBuilder,
     private service: Usuarioservice,
     private rolService: Rolservice,
@@ -57,7 +59,7 @@ export class Usuupdatecomponent implements OnInit {
     this.id = Number(this.route.snapshot.paramMap.get('id'));
     if (!Number.isInteger(this.id) || this.id <= 0) {
       this.cargando = false;
-      this.mensaje = 'El ID del usuario no es válido.';
+      this.mensaje = this.idioma.traducir('El ID del usuario no es válido.');
       return;
     }
     this.service.buscarPorId(this.id).subscribe({
@@ -76,7 +78,7 @@ export class Usuupdatecomponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-        this.mensaje = 'No se pudo cargar el usuario.';
+        this.mensaje = this.idioma.traducir('No se pudo cargar el usuario.');
         this.cdr.markForCheck();
       },
     });
@@ -87,7 +89,7 @@ export class Usuupdatecomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeRoles = 'No se pudieron cargar los roles.';
+        this.mensajeRoles = this.idioma.traducir('No se pudieron cargar los roles.');
         this.cdr.markForCheck();
       },
     });
@@ -96,7 +98,7 @@ export class Usuupdatecomponent implements OnInit {
   guardar(): void {
     if (this.guardando || !this.encontrado || !this.rolesCargados) return;
     if (this.form.invalid) {
-      this.mensaje = 'Revise los campos del formulario.';
+      this.mensaje = this.idioma.traducir('Revise los campos del formulario.');
       return;
     }
     const dto: UsuarioDTOUpdate = {
@@ -115,9 +117,11 @@ export class Usuupdatecomponent implements OnInit {
       },
       error: (error) => {
         this.guardando = false;
-        this.mensaje = 'No se pudo guardar el usuario.';
-        if (error.error?.message === 'El correo ya está registrado') {
-          this.mensaje = 'El correo electrónico ya está registrado. Utilice otro correo.';
+        this.mensaje = this.idioma.traducir('No se pudo guardar el usuario.');
+        if (error.error?.message === this.idioma.traducir('El correo ya está registrado')) {
+          this.mensaje = this.idioma.traducir(
+            'El correo electrónico ya está registrado. Utilice otro correo.',
+          );
         }
         this.cdr.markForCheck();
       },

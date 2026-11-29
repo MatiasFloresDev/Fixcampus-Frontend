@@ -1,13 +1,15 @@
 <section class="recomendacion-detalle">
   <h1>
-    Detalle de la recomendación
+    {{ idioma.traducir('Detalle de la recomendación') }}
     @if (registro) {
       #{{ registro.idRecomendacion }}
     }
   </h1>
   <div class="recomendacion-detalle__acciones">
     @if (registro && esAdmin) {
-      <a mat-flat-button [routerLink]="['/recomendaciones/editar', registro.idRecomendacion]">Editar</a>
+      <a mat-flat-button [routerLink]="['/recomendaciones/editar', registro.idRecomendacion]">{{
+        idioma.traducir('Editar')
+      }}</a>
       <button
         mat-stroked-button
         type="button"
@@ -15,52 +17,62 @@
         (click)="eliminar()"
         [disabled]="eliminando"
       >
-        {{ eliminando ? 'Eliminando…' : 'Eliminar' }}
+        {{ idioma.traducir(eliminando ? 'Eliminando…' : 'Eliminar') }}
       </button>
     }
-    <a mat-stroked-button routerLink="/recomendaciones/listar">Volver</a>
+    <a mat-stroked-button routerLink="/recomendaciones/listar">{{ idioma.traducir('Volver') }}</a>
   </div>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
   @if (mensajeReporte) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensajeReporte }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensajeReporte) }}</p>
   }
   @if (cargando) {
-    <p role="status">Cargando registro…</p>
+    <p role="status">{{ idioma.traducir('Cargando registro…') }}</p>
   }
   @if (registro) {
     <div class="recomendacion-detalle__datos">
       <div class="recomendacion-detalle__campo">
-        <strong class="recomendacion-detalle__etiqueta">ID</strong>
+        <strong class="recomendacion-detalle__etiqueta">{{ idioma.traducir('ID') }}</strong>
         <span class="recomendacion-detalle__valor">{{ registro.idRecomendacion }}</span>
       </div>
       <div class="recomendacion-detalle__campo">
-        <strong class="recomendacion-detalle__etiqueta">Reporte</strong>
+        <strong class="recomendacion-detalle__etiqueta">{{ idioma.traducir('Reporte') }}</strong>
         <span class="recomendacion-detalle__valor">
-          {{ reporte?.titulo || 'Reporte no disponible' }}
+          {{ idioma.traducir(reporte?.titulo || 'Reporte no disponible') }}
         </span>
       </div>
       <div class="recomendacion-detalle__campo">
-        <strong class="recomendacion-detalle__etiqueta">Título sugerido</strong>
+        <strong class="recomendacion-detalle__etiqueta">{{
+          idioma.traducir('Título sugerido')
+        }}</strong>
         <span class="recomendacion-detalle__valor">{{ registro.tituloSugerido }}</span>
       </div>
       <div class="recomendacion-detalle__campo">
-        <strong class="recomendacion-detalle__etiqueta">Resumen</strong>
+        <strong class="recomendacion-detalle__etiqueta">{{ idioma.traducir('Resumen') }}</strong>
         <span class="recomendacion-detalle__valor">{{ registro.resumen }}</span>
       </div>
       <div class="recomendacion-detalle__campo">
-        <strong class="recomendacion-detalle__etiqueta">Prioridad sugerida</strong>
-        <span class="recomendacion-detalle__valor">{{ registro.prioridadSugerida }}</span>
+        <strong class="recomendacion-detalle__etiqueta">{{
+          idioma.traducir('Prioridad sugerida')
+        }}</strong>
+        <span class="recomendacion-detalle__valor">{{
+          idioma.traducir(registro.prioridadSugerida)
+        }}</span>
       </div>
       <div class="recomendacion-detalle__campo">
-        <strong class="recomendacion-detalle__etiqueta">Justificación</strong>
+        <strong class="recomendacion-detalle__etiqueta">{{
+          idioma.traducir('Justificación')
+        }}</strong>
         <span class="recomendacion-detalle__valor">{{ registro.justificacion }}</span>
       </div>
       <div class="recomendacion-detalle__campo">
-        <strong class="recomendacion-detalle__etiqueta">Fecha de recomendación</strong>
+        <strong class="recomendacion-detalle__etiqueta">{{
+          idioma.traducir('Fecha de recomendación')
+        }}</strong>
         <span class="recomendacion-detalle__valor">
-          {{ registro.fechaRecomendacion | date: 'dd/MM/yyyy HH:mm' }}
+          {{ idioma.traducir(registro.fechaRecomendacion | date: 'dd/MM/yyyy HH:mm') }}
         </span>
       </div>
     </div>

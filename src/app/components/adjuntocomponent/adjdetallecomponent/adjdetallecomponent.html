@@ -1,13 +1,15 @@
 <section class="adjunto-detalle">
   <h1>
-    Detalle del adjunto
+    {{ idioma.traducir('Detalle del adjunto') }}
     @if (registro) {
       #{{ registro.idAdjunto }}
     }
   </h1>
   <div class="adjunto-detalle__acciones">
     @if (registro && esAdmin) {
-      <a mat-flat-button [routerLink]="['/adjuntos/editar', registro.idAdjunto]">Editar</a>
+      <a mat-flat-button [routerLink]="['/adjuntos/editar', registro.idAdjunto]">{{
+        idioma.traducir('Editar')
+      }}</a>
       <button
         mat-stroked-button
         type="button"
@@ -15,38 +17,40 @@
         (click)="eliminar()"
         [disabled]="eliminando"
       >
-        {{ eliminando ? 'Eliminando…' : 'Eliminar' }}
+        {{ idioma.traducir(eliminando ? 'Eliminando…' : 'Eliminar') }}
       </button>
     }
-    <a mat-stroked-button routerLink="/adjuntos/listar">Volver</a>
+    <a mat-stroked-button routerLink="/adjuntos/listar">{{ idioma.traducir('Volver') }}</a>
   </div>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
   @if (mensajeReporte) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensajeReporte }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensajeReporte) }}</p>
   }
   @if (cargando) {
-    <p role="status">Cargando registro…</p>
+    <p role="status">{{ idioma.traducir('Cargando registro…') }}</p>
   }
   @if (registro) {
     <div class="adjunto-detalle__datos">
       <div class="adjunto-detalle__campo">
-        <strong class="adjunto-detalle__etiqueta">ID</strong>
+        <strong class="adjunto-detalle__etiqueta">{{ idioma.traducir('ID') }}</strong>
         <span class="adjunto-detalle__valor">{{ registro.idAdjunto }}</span>
       </div>
       <div class="adjunto-detalle__campo">
-        <strong class="adjunto-detalle__etiqueta">Reporte</strong>
+        <strong class="adjunto-detalle__etiqueta">{{ idioma.traducir('Reporte') }}</strong>
         <span class="adjunto-detalle__valor">
-          {{ reporte?.titulo || 'Reporte no disponible' }}
+          {{ idioma.traducir(reporte?.titulo || 'Reporte no disponible') }}
         </span>
       </div>
       <div class="adjunto-detalle__campo">
-        <strong class="adjunto-detalle__etiqueta">Nombre del archivo</strong>
+        <strong class="adjunto-detalle__etiqueta">{{
+          idioma.traducir('Nombre del archivo')
+        }}</strong>
         <span class="adjunto-detalle__valor">{{ registro.nombreArchivo }}</span>
       </div>
       <div class="adjunto-detalle__campo">
-        <strong class="adjunto-detalle__etiqueta">URL del archivo</strong>
+        <strong class="adjunto-detalle__etiqueta">{{ idioma.traducir('URL del archivo') }}</strong>
         <a
           class="adjunto-detalle__valor"
           [href]="registro.urlArchivo"
@@ -57,13 +61,15 @@
         </a>
       </div>
       <div class="adjunto-detalle__campo">
-        <strong class="adjunto-detalle__etiqueta">Tipo del archivo</strong>
-        <span class="adjunto-detalle__valor">{{ registro.tipoArchivo || 'Sin especificar' }}</span>
+        <strong class="adjunto-detalle__etiqueta">{{ idioma.traducir('Tipo del archivo') }}</strong>
+        <span class="adjunto-detalle__valor">{{
+          idioma.traducir(registro.tipoArchivo || 'Sin especificar')
+        }}</span>
       </div>
       <div class="adjunto-detalle__campo">
-        <strong class="adjunto-detalle__etiqueta">Fecha de subida</strong>
+        <strong class="adjunto-detalle__etiqueta">{{ idioma.traducir('Fecha de subida') }}</strong>
         <span class="adjunto-detalle__valor">
-          {{ registro.fechaSubida | date: 'dd/MM/yyyy HH:mm' }}
+          {{ idioma.traducir(registro.fechaSubida | date: 'dd/MM/yyyy HH:mm') }}
         </span>
       </div>
     </div>

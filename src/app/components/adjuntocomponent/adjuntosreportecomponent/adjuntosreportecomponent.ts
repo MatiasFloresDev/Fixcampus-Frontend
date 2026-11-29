@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Adjuntoservice } from '../../../services/adjuntoservice';
@@ -18,6 +19,7 @@ export class Adjuntosreportecomponent implements OnInit {
   mensajeAdjuntos = '';
 
   constructor(
+    public idioma: Idiomaservice,
     private adjuntoService: Adjuntoservice,
     private cdr: ChangeDetectorRef,
   ) {}
@@ -28,7 +30,7 @@ export class Adjuntosreportecomponent implements OnInit {
 
   listarAdjuntos(): void {
     if (!Number.isInteger(this.reporteId) || this.reporteId <= 0) {
-      this.mensajeAdjuntos = 'El ID del reporte no es válido.';
+      this.mensajeAdjuntos = this.idioma.traducir('El ID del reporte no es válido.');
       return;
     }
     this.cargandoAdjuntos = true;
@@ -41,7 +43,7 @@ export class Adjuntosreportecomponent implements OnInit {
       },
       error: () => {
         this.cargandoAdjuntos = false;
-        this.mensajeAdjuntos = 'No se pudieron cargar los adjuntos.';
+        this.mensajeAdjuntos = this.idioma.traducir('No se pudieron cargar los adjuntos.');
         this.cdr.markForCheck();
       },
     });

@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -48,6 +49,7 @@ export class Reclistcomponent implements OnInit {
   }
 
   constructor(
+    public idioma: Idiomaservice,
     private service: Recomendacionservice,
     private reporteService: Reporteservice,
     private cdr: ChangeDetectorRef,
@@ -74,7 +76,9 @@ export class Reclistcomponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-        this.mensaje = 'No se pudieron cargar los registros de recomendaciones.';
+        this.mensaje = this.idioma.traducir(
+          'No se pudieron cargar los registros de recomendaciones.',
+        );
         this.cdr.markForCheck();
       },
     });
@@ -87,7 +91,9 @@ export class Reclistcomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeReportes = 'No se pudieron cargar los títulos de los reportes.';
+        this.mensajeReportes = this.idioma.traducir(
+          'No se pudieron cargar los títulos de los reportes.',
+        );
         this.cdr.markForCheck();
       },
     });
@@ -95,12 +101,14 @@ export class Reclistcomponent implements OnInit {
 
   nombreReporte(id: number): string {
     const reporte = this.reportes.find((reporte) => reporte.idReporte === id);
-    return reporte ? reporte.titulo : 'Reporte no disponible';
+    return reporte ? reporte.titulo : this.idioma.traducir('Reporte no disponible');
   }
 
   eliminar(registro: RecomendacionDTOList): void {
     if (this.eliminando) return;
-    const confirmado = confirm('¿Eliminar esta recomendación? Esta acción no se puede deshacer.');
+    const confirmado = confirm(
+      this.idioma.traducir('¿Eliminar esta recomendación? Esta acción no se puede deshacer.'),
+    );
     if (!confirmado) {
       return;
     }
@@ -113,7 +121,7 @@ export class Reclistcomponent implements OnInit {
       },
       error: () => {
         this.eliminando = false;
-        this.mensaje = 'No se pudo eliminar la recomendación.';
+        this.mensaje = this.idioma.traducir('No se pudo eliminar la recomendación.');
         this.cdr.markForCheck();
       },
     });

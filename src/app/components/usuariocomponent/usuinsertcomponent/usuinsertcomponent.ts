@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -10,13 +11,7 @@ import { UsuarioDTOInsert } from '../../../models/UsuarioDTOInsert';
 @Component({
   selector: 'app-usuinsertcomponent',
   standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    RouterLink,
-    MatInputModule,
-    MatFormFieldModule,
-    MatButtonModule,
-  ],
+  imports: [ReactiveFormsModule, RouterLink, MatInputModule, MatFormFieldModule, MatButtonModule],
   templateUrl: './usuinsertcomponent.html',
   styleUrl: './usuinsertcomponent.css',
 })
@@ -26,6 +21,7 @@ export class Usuinsertcomponent {
   mensaje = '';
 
   constructor(
+    public idioma: Idiomaservice,
     private fb: FormBuilder,
     private service: Usuarioservice,
     private router: Router,
@@ -42,7 +38,7 @@ export class Usuinsertcomponent {
   guardar(): void {
     if (this.guardando) return;
     if (this.form.invalid) {
-      this.mensaje = 'Revise los campos del formulario.';
+      this.mensaje = this.idioma.traducir('Revise los campos del formulario.');
       return;
     }
     const dto: UsuarioDTOInsert = {
@@ -59,9 +55,11 @@ export class Usuinsertcomponent {
       },
       error: (error) => {
         this.guardando = false;
-        this.mensaje = 'No se pudo guardar el usuario.';
-        if (error.error?.message === 'El correo ya está registrado') {
-          this.mensaje = 'El correo electrónico ya está registrado. Utilice otro correo.';
+        this.mensaje = this.idioma.traducir('No se pudo guardar el usuario.');
+        if (error.error?.message === this.idioma.traducir('El correo ya está registrado')) {
+          this.mensaje = this.idioma.traducir(
+            'El correo electrónico ya está registrado. Utilice otro correo.',
+          );
         }
         this.cdr.markForCheck();
       },

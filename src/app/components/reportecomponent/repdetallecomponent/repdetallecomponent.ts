@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Comentariosreportecomponent } from '../../comentariocomponent/comentariosreportecomponent/comentariosreportecomponent';
@@ -39,6 +40,7 @@ export class Repdetallecomponent implements OnInit {
   mensajeRelaciones = '';
 
   constructor(
+    public idioma: Idiomaservice,
     private service: Reporteservice,
     private categoriaService: Categoriaservice,
     private ubicacionService: Ubicacionservice,
@@ -57,7 +59,7 @@ export class Repdetallecomponent implements OnInit {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     if (!Number.isInteger(id) || id <= 0) {
       this.cargando = false;
-      this.mensaje = 'El ID del reporte no es válido.';
+      this.mensaje = this.idioma.traducir('El ID del reporte no es válido.');
       return;
     }
     this.service.buscarPorId(id).subscribe({
@@ -69,7 +71,7 @@ export class Repdetallecomponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-        this.mensaje = 'No se pudo cargar el reporte.';
+        this.mensaje = this.idioma.traducir('No se pudo cargar el reporte.');
         this.cdr.markForCheck();
       },
     });
@@ -82,7 +84,9 @@ export class Repdetallecomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeRelaciones = 'No se pudo cargar el nombre de la categoría.';
+        this.mensajeRelaciones = this.idioma.traducir(
+          'No se pudo cargar el nombre de la categoría.',
+        );
         this.cdr.markForCheck();
       },
     });
@@ -92,7 +96,9 @@ export class Repdetallecomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeRelaciones = 'No se pudo cargar la descripción de la ubicación.';
+        this.mensajeRelaciones = this.idioma.traducir(
+          'No se pudo cargar la descripción de la ubicación.',
+        );
         this.cdr.markForCheck();
       },
     });
@@ -104,7 +110,9 @@ export class Repdetallecomponent implements OnInit {
           this.cdr.markForCheck();
         },
         error: () => {
-          this.mensajeRelaciones = 'No se pudieron cargar los nombres de los usuarios.';
+          this.mensajeRelaciones = this.idioma.traducir(
+            'No se pudieron cargar los nombres de los usuarios.',
+          );
           this.cdr.markForCheck();
         },
       });
@@ -113,7 +121,9 @@ export class Repdetallecomponent implements OnInit {
 
   nombreUsuario(id: number): string {
     const usuario = this.usuarios.find((usuario) => usuario.idUsuario === id);
-    return usuario ? `${usuario.nombre} ${usuario.apellido}` : 'No disponible';
+    return usuario
+      ? `${usuario.nombre} ${usuario.apellido}`
+      : this.idioma.traducir('No disponible');
   }
 
   eliminar(): void {
@@ -121,7 +131,9 @@ export class Repdetallecomponent implements OnInit {
       return;
     }
     const confirmado = confirm(
-      '¿Eliminar este reporte y sus datos asociados? Esta acción no se puede deshacer.',
+      this.idioma.traducir(
+        '¿Eliminar este reporte y sus datos asociados? Esta acción no se puede deshacer.',
+      ),
     );
     if (!confirmado) {
       return;
@@ -134,7 +146,7 @@ export class Repdetallecomponent implements OnInit {
       },
       error: () => {
         this.eliminando = false;
-        this.mensaje = 'No se pudo eliminar el reporte.';
+        this.mensaje = this.idioma.traducir('No se pudo eliminar el reporte.');
         this.cdr.markForCheck();
       },
     });

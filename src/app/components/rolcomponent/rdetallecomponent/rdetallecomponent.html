@@ -1,13 +1,15 @@
 <section class="rol-detalle">
   <h1>
-    Detalle del rol
+    {{ idioma.traducir('Detalle del rol') }}
     @if (registro) {
       #{{ registro.idRol }}
     }
   </h1>
   <div class="rol-detalle__acciones">
     @if (registro) {
-      <a mat-flat-button [routerLink]="['/roles/editar', registro.idRol]">Editar</a>
+      <a mat-flat-button [routerLink]="['/roles/editar', registro.idRol]">{{
+        idioma.traducir('Editar')
+      }}</a>
       <button
         mat-stroked-button
         type="button"
@@ -15,34 +17,36 @@
         (click)="eliminar()"
         [disabled]="eliminando"
       >
-        {{ eliminando ? 'Eliminando…' : 'Eliminar' }}
+        {{ idioma.traducir(eliminando ? 'Eliminando…' : 'Eliminar') }}
       </button>
     }
-    <a mat-stroked-button routerLink="/roles/listar">Volver</a>
+    <a mat-stroked-button routerLink="/roles/listar">{{ idioma.traducir('Volver') }}</a>
   </div>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
   @if (cargando) {
-    <p role="status">Cargando registro…</p>
+    <p role="status">{{ idioma.traducir('Cargando registro…') }}</p>
   }
   @if (registro) {
     <div class="rol-detalle__datos">
       <div class="rol-detalle__campo">
-        <strong class="rol-detalle__etiqueta">ID</strong>
+        <strong class="rol-detalle__etiqueta">{{ idioma.traducir('ID') }}</strong>
         <span class="rol-detalle__valor">{{ registro.idRol }}</span>
       </div>
       <div class="rol-detalle__campo">
-        <strong class="rol-detalle__etiqueta">Nombre</strong>
+        <strong class="rol-detalle__etiqueta">{{ idioma.traducir('Nombre') }}</strong>
         <span class="rol-detalle__valor">{{ registro.nombre }}</span>
       </div>
       <div class="rol-detalle__campo">
-        <strong class="rol-detalle__etiqueta">Nivel de acceso</strong>
-        <span class="rol-detalle__valor">{{ registro.nivelAcceso }}</span>
+        <strong class="rol-detalle__etiqueta">{{ idioma.traducir('Nivel de acceso') }}</strong>
+        <span class="rol-detalle__valor">{{ idioma.traducir(registro.nivelAcceso) }}</span>
       </div>
       <div class="rol-detalle__campo">
-        <strong class="rol-detalle__etiqueta">Descripción</strong>
-        <span class="rol-detalle__valor">{{ registro.descripcion || 'Sin especificar' }}</span>
+        <strong class="rol-detalle__etiqueta">{{ idioma.traducir('Descripción') }}</strong>
+        <span class="rol-detalle__valor">{{
+          idioma.traducir(registro.descripcion || 'Sin especificar')
+        }}</span>
       </div>
     </div>
   }

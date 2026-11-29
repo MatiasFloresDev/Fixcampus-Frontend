@@ -1,34 +1,38 @@
 <section class="usuario-formulario">
-  <h1>Registrar usuario</h1>
+  <h1>{{ idioma.traducir('Registrar usuario') }}</h1>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
   <form [formGroup]="form" (ngSubmit)="guardar()" class="usuario-formulario__campos">
     <mat-form-field appearance="outline">
-      <mat-label>Nombre</mat-label>
+      <mat-label>{{ idioma.traducir('Nombre') }}</mat-label>
       <input matInput formControlName="nombre" maxlength="100" required />
-      <mat-error>Complete este campo sin dejar solo espacios. Máximo 100 caracteres.</mat-error>
+      <mat-error>{{
+        idioma.traducir('Complete este campo sin dejar solo espacios. Máximo 100 caracteres.')
+      }}</mat-error>
     </mat-form-field>
     <mat-form-field appearance="outline">
-      <mat-label>Apellido</mat-label>
+      <mat-label>{{ idioma.traducir('Apellido') }}</mat-label>
       <input matInput formControlName="apellido" maxlength="100" required />
-      <mat-error>Complete este campo sin dejar solo espacios. Máximo 100 caracteres.</mat-error>
+      <mat-error>{{
+        idioma.traducir('Complete este campo sin dejar solo espacios. Máximo 100 caracteres.')
+      }}</mat-error>
     </mat-form-field>
     <mat-form-field appearance="outline">
-      <mat-label>Correo electrónico</mat-label>
+      <mat-label>{{ idioma.traducir('Correo electrónico') }}</mat-label>
       <input matInput formControlName="correo" maxlength="150" type="email" required />
       <mat-error>
         @if (form.get('correo')?.hasError('required')) {
-          El correo electrónico es obligatorio.
+          {{ idioma.traducir('El correo electrónico es obligatorio.') }}
         } @else if (form.get('correo')?.hasError('email')) {
-          Ingrese un correo electrónico con formato válido.
+          {{ idioma.traducir('Ingrese un correo electrónico con formato válido.') }}
         } @else if (form.get('correo')?.hasError('maxlength')) {
-          Máximo 150 caracteres.
+          {{ idioma.traducir('Máximo 150 caracteres.') }}
         }
       </mat-error>
     </mat-form-field>
     <mat-form-field appearance="outline">
-      <mat-label>Contraseña</mat-label>
+      <mat-label>{{ idioma.traducir('Contraseña') }}</mat-label>
       <input
         matInput
         formControlName="contrasena"
@@ -36,17 +40,15 @@
         autocomplete="new-password"
         required
       />
-      <mat-error>Ingrese una contraseña de al menos 6 caracteres, sin dejar solo espacios.</mat-error>
+      <mat-error>{{
+        idioma.traducir('Ingrese una contraseña de al menos 6 caracteres, sin dejar solo espacios.')
+      }}</mat-error>
     </mat-form-field>
     <div class="usuario-formulario__acciones">
-      <button
-        mat-flat-button
-        type="submit"
-        [disabled]="guardando || form.invalid"
-      >
-        {{ guardando ? 'Guardando…' : 'Guardar' }}
+      <button mat-flat-button type="submit" [disabled]="guardando || form.invalid">
+        {{ idioma.traducir(guardando ? 'Guardando…' : 'Guardar') }}
       </button>
-      <a mat-stroked-button routerLink="/usuarios/listar">Cancelar</a>
+      <a mat-stroked-button routerLink="/usuarios/listar">{{ idioma.traducir('Cancelar') }}</a>
     </div>
   </form>
 </section>

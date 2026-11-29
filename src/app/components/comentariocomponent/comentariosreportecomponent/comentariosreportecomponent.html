@@ -1,21 +1,23 @@
 <section class="comentarios-reporte">
   <div class="comentarios-reporte__cabecera">
-    <h2>Comentarios</h2>
+    <h2>{{ idioma.traducir('Comentarios') }}</h2>
     <button
       mat-stroked-button
       type="button"
       (click)="mostrarFormularioComentario = true"
       [disabled]="cargandoComentarios || guardandoComentario || eliminando"
     >
-      Comentar
+      {{ idioma.traducir('Comentar') }}
     </button>
   </div>
   @if (mostrarFormularioComentario) {
     <form [formGroup]="form" (ngSubmit)="comentar()" class="comentarios-reporte__formulario">
       <mat-form-field appearance="outline">
-        <mat-label>Comentario</mat-label>
+        <mat-label>{{ idioma.traducir('Comentario') }}</mat-label>
         <textarea matInput formControlName="textoComentario" rows="3" required></textarea>
-        <mat-error>Ingrese un comentario sin dejar solo espacios.</mat-error>
+        <mat-error>{{
+          idioma.traducir('Ingrese un comentario sin dejar solo espacios.')
+        }}</mat-error>
       </mat-form-field>
       <div class="comentarios-reporte__acciones">
         <button
@@ -23,7 +25,7 @@
           type="submit"
           [disabled]="form.invalid || guardandoComentario || eliminando"
         >
-          {{ guardandoComentario ? 'Guardando…' : 'Publicar comentario' }}
+          {{ idioma.traducir(guardandoComentario ? 'Guardando…' : 'Publicar comentario') }}
         </button>
         <button
           mat-stroked-button
@@ -31,32 +33,38 @@
           (click)="mostrarFormularioComentario = false"
           [disabled]="guardandoComentario"
         >
-          Cancelar
+          {{ idioma.traducir('Cancelar') }}
         </button>
       </div>
       @if (mensajeComentario) {
-        <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensajeComentario }}</p>
+        <p class="fc-mensaje fc-mensaje--error" role="alert">
+          {{ idioma.traducir(mensajeComentario) }}
+        </p>
       }
     </form>
   }
   @if (cargandoComentarios) {
-    <p role="status">Cargando comentarios…</p>
+    <p role="status">{{ idioma.traducir('Cargando comentarios…') }}</p>
   } @else if (mensajeComentarios) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensajeComentarios }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">
+      {{ idioma.traducir(mensajeComentarios) }}
+    </p>
   } @else {
     @for (comentario of comentarios; track comentario.idComentario) {
       <article class="comentarios-reporte__elemento">
-        <p class="comentarios-reporte__auxiliar">ID: {{ comentario.idComentario }}</p>
+        <p class="comentarios-reporte__auxiliar">
+          {{ idioma.traducir('ID:') }} {{ comentario.idComentario }}
+        </p>
         @if (esAdmin) {
           <strong>{{ nombreUsuario(comentario.usuarioId) }}</strong>
         }
         <p class="comentarios-reporte__auxiliar">
-          {{ comentario.fechaComentario | date: 'dd/MM/yyyy HH:mm' }}
+          {{ idioma.traducir(comentario.fechaComentario | date: 'dd/MM/yyyy HH:mm') }}
         </p>
         <p class="comentarios-reporte__texto">{{ comentario.textoComentario }}</p>
       </article>
     } @empty {
-      <p>No hay comentarios para este reporte.</p>
+      <p>{{ idioma.traducir('No hay comentarios para este reporte.') }}</p>
     }
   }
 </section>

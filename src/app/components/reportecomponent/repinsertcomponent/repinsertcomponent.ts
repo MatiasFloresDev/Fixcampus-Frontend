@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -46,6 +47,7 @@ export class Repinsertcomponent implements OnInit {
   reporteCreadoId: number | null = null;
 
   constructor(
+    public idioma: Idiomaservice,
     private fb: FormBuilder,
     private service: Reporteservice,
     private categoriaService: Categoriaservice,
@@ -63,7 +65,10 @@ export class Repinsertcomponent implements OnInit {
       detalleUbicacion: ['', Validators.maxLength(255)],
     });
     this.formAdjunto = this.fb.group({
-      nombreArchivo: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(255)]],
+      nombreArchivo: [
+        '',
+        [Validators.required, Validators.pattern(/\S/), Validators.maxLength(255)],
+      ],
       urlArchivo: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(500)]],
       tipoArchivo: ['', Validators.maxLength(100)],
     });
@@ -81,7 +86,7 @@ export class Repinsertcomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeOpciones = 'No se pudieron cargar las categorías.';
+        this.mensajeOpciones = this.idioma.traducir('No se pudieron cargar las categorías.');
         this.cdr.markForCheck();
       },
     });
@@ -92,7 +97,7 @@ export class Repinsertcomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeOpciones = 'No se pudieron cargar las ubicaciones.';
+        this.mensajeOpciones = this.idioma.traducir('No se pudieron cargar las ubicaciones.');
         this.cdr.markForCheck();
       },
     });
@@ -101,7 +106,7 @@ export class Repinsertcomponent implements OnInit {
   descripcionUbicacion(ubicacion: UbicacionDTOList): string {
     const partes = [ubicacion.campus, ubicacion.edificio];
     if (ubicacion.piso !== null) {
-      partes.push('Piso ' + ubicacion.piso);
+      partes.push(this.idioma.traducir('Piso ') + ubicacion.piso);
     }
     if (ubicacion.zona) partes.push(ubicacion.zona);
     if (ubicacion.tipo) partes.push(ubicacion.tipo);
@@ -111,11 +116,11 @@ export class Repinsertcomponent implements OnInit {
   guardar(): void {
     if (this.guardando || this.reporteCreadoId !== null) return;
     if (!this.categoriasCargadas || !this.ubicacionesCargadas) {
-      this.mensaje = 'Espere a que se carguen las opciones del formulario.';
+      this.mensaje = this.idioma.traducir('Espere a que se carguen las opciones del formulario.');
       return;
     }
     if (this.form.invalid || (this.incluirAdjunto && this.formAdjunto.invalid)) {
-      this.mensaje = 'Revise los campos del formulario.';
+      this.mensaje = this.idioma.traducir('Revise los campos del formulario.');
       return;
     }
     const dto: ReporteDTOInsert = {
@@ -157,7 +162,9 @@ export class Repinsertcomponent implements OnInit {
           },
           error: () => {
             this.guardando = false;
-            this.mensaje = 'El reporte se creó correctamente, pero la evidencia no pudo registrarse.';
+            this.mensaje = this.idioma.traducir(
+              'El reporte se creó correctamente, pero la evidencia no pudo registrarse.',
+            );
             this.cdr.markForCheck();
           },
         });
@@ -165,7 +172,7 @@ export class Repinsertcomponent implements OnInit {
       },
       error: () => {
         this.guardando = false;
-        this.mensaje = 'No se pudo guardar el reporte.';
+        this.mensaje = this.idioma.traducir('No se pudo guardar el reporte.');
         this.cdr.markForCheck();
       },
     });

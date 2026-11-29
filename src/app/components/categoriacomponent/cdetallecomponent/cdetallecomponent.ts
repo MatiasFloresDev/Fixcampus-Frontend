@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -19,6 +20,7 @@ export class Cdetallecomponent implements OnInit {
   mensaje = '';
 
   constructor(
+    public idioma: Idiomaservice,
     private service: Categoriaservice,
     private loginService: Loginservice,
     private route: ActivatedRoute,
@@ -34,7 +36,7 @@ export class Cdetallecomponent implements OnInit {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     if (!Number.isInteger(id) || id <= 0) {
       this.cargando = false;
-      this.mensaje = 'El ID del registro no es válido.';
+      this.mensaje = this.idioma.traducir('El ID del registro no es válido.');
       return;
     }
     this.service.buscarPorId(id).subscribe({
@@ -45,7 +47,7 @@ export class Cdetallecomponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-        this.mensaje = 'No se pudo cargar el registro.';
+        this.mensaje = this.idioma.traducir('No se pudo cargar el registro.');
         this.cdr.markForCheck();
       },
     });
@@ -56,7 +58,9 @@ export class Cdetallecomponent implements OnInit {
       return;
     }
 
-    const confirmado = confirm('¿Eliminar esta categoría? Esta acción no se puede deshacer.');
+    const confirmado = confirm(
+      this.idioma.traducir('¿Eliminar esta categoría? Esta acción no se puede deshacer.'),
+    );
 
     if (!confirmado) {
       return;
@@ -70,7 +74,7 @@ export class Cdetallecomponent implements OnInit {
       },
       error: () => {
         this.eliminando = false;
-        this.mensaje = 'No se pudo eliminar el registro.';
+        this.mensaje = this.idioma.traducir('No se pudo eliminar el registro.');
         this.cdr.markForCheck();
       },
     });

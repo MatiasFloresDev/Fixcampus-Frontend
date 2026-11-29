@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -47,6 +48,7 @@ export class Repupdatecomponent implements OnInit {
   tecnicosCargados = false;
 
   constructor(
+    public idioma: Idiomaservice,
     private fb: FormBuilder,
     private service: Reporteservice,
     private categoriaService: Categoriaservice,
@@ -74,7 +76,7 @@ export class Repupdatecomponent implements OnInit {
     this.id = Number(this.route.snapshot.paramMap.get('id'));
     if (!Number.isInteger(this.id) || this.id <= 0) {
       this.cargando = false;
-      this.mensaje = 'El ID del reporte no es válido.';
+      this.mensaje = this.idioma.traducir('El ID del reporte no es válido.');
       return;
     }
     this.service.buscarPorId(this.id).subscribe({
@@ -86,7 +88,7 @@ export class Repupdatecomponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-        this.mensaje = 'No se pudo cargar el reporte.';
+        this.mensaje = this.idioma.traducir('No se pudo cargar el reporte.');
         this.cdr.markForCheck();
       },
     });
@@ -102,7 +104,7 @@ export class Repupdatecomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeOpciones = 'No se pudieron cargar las categorías.';
+        this.mensajeOpciones = this.idioma.traducir('No se pudieron cargar las categorías.');
         this.cdr.markForCheck();
       },
     });
@@ -113,7 +115,7 @@ export class Repupdatecomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeOpciones = 'No se pudieron cargar las ubicaciones.';
+        this.mensajeOpciones = this.idioma.traducir('No se pudieron cargar las ubicaciones.');
         this.cdr.markForCheck();
       },
     });
@@ -132,13 +134,15 @@ export class Repupdatecomponent implements OnInit {
             this.cdr.markForCheck();
           },
           error: () => {
-            this.mensajeOpciones = 'No se pudieron cargar los técnicos.';
+            this.mensajeOpciones = this.idioma.traducir('No se pudieron cargar los técnicos.');
             this.cdr.markForCheck();
           },
         });
       },
       error: () => {
-        this.mensajeOpciones = 'No se pudieron cargar los roles de los técnicos.';
+        this.mensajeOpciones = this.idioma.traducir(
+          'No se pudieron cargar los roles de los técnicos.',
+        );
         this.cdr.markForCheck();
       },
     });
@@ -147,7 +151,7 @@ export class Repupdatecomponent implements OnInit {
   descripcionUbicacion(ubicacion: UbicacionDTOList): string {
     const partes = [ubicacion.campus, ubicacion.edificio];
     if (ubicacion.piso !== null) {
-      partes.push('Piso ' + ubicacion.piso);
+      partes.push(this.idioma.traducir('Piso ') + ubicacion.piso);
     }
     if (ubicacion.zona) partes.push(ubicacion.zona);
     if (ubicacion.tipo) partes.push(ubicacion.tipo);
@@ -157,18 +161,20 @@ export class Repupdatecomponent implements OnInit {
   guardar(): void {
     if (this.guardando || !this.encontrado) return;
     if (!this.categoriasCargadas || !this.ubicacionesCargadas || !this.tecnicosCargados) {
-      this.mensaje = 'Espere a que se carguen las opciones del formulario.';
+      this.mensaje = this.idioma.traducir('Espere a que se carguen las opciones del formulario.');
       return;
     }
     if (this.form.invalid) {
-      this.mensaje = 'Revise los campos del formulario.';
+      this.mensaje = this.idioma.traducir('Revise los campos del formulario.');
       return;
     }
     if (
       this.form.value.tecnicoAsignadoId !== null &&
       !this.tecnicos.some((tecnico) => tecnico.idUsuario === this.form.value.tecnicoAsignadoId)
     ) {
-      this.mensaje = 'Seleccione un técnico disponible o deje el reporte sin asignar.';
+      this.mensaje = this.idioma.traducir(
+        'Seleccione un técnico disponible o deje el reporte sin asignar.',
+      );
       return;
     }
     const dto: ReporteDTOUpdate = {
@@ -200,7 +206,7 @@ export class Repupdatecomponent implements OnInit {
       },
       error: () => {
         this.guardando = false;
-        this.mensaje = 'No se pudo guardar el reporte.';
+        this.mensaje = this.idioma.traducir('No se pudo guardar el reporte.');
         this.cdr.markForCheck();
       },
     });

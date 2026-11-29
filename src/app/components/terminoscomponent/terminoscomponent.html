@@ -1,0 +1,95 @@
+<section class="fc-pagina terminos">
+  <h1>{{ idioma.traducir('Términos de uso') }}</h1>
+  <p>
+    {{
+      idioma.traducir(
+        'FixCampus es un proyecto académico del equipo UrbanIT para registrar y seguir incidencias de infraestructura del campus.'
+      )
+    }}
+  </p>
+  <h2>{{ idioma.traducir('Uso de la cuenta') }}</h2>
+  <p>
+    {{
+      idioma.traducir(
+        'Utiliza tu cuenta de manera responsable. No compartas tu contraseña, no suplantes a otras personas y registra información relacionada con una incidencia real.'
+      )
+    }}
+  </p>
+  <h2>{{ idioma.traducir('Reportes y evidencias') }}</h2>
+  <p>
+    {{
+      idioma.traducir(
+        'Al registrar una incidencia se guardan su autor, título, descripción, categoría, ubicación, estado y fechas. Si incluyes una evidencia, se almacena su nombre y URL; el archivo no se sube a FixCampus.'
+      )
+    }}
+  </p>
+  <p>
+    {{
+      idioma.traducir(
+        'Comparte únicamente archivos que tengas permiso de utilizar. Evita incluir datos personales, imágenes de otras personas o información sensible que no sea necesaria para atender el problema.'
+      )
+    }}
+  </p>
+  <h2>{{ idioma.traducir('Acceso y seguimiento') }}</h2>
+  <p>
+    {{
+      idioma.traducir(
+        'Las opciones disponibles dependen del rol de la cuenta. Los usuarios autorizados pueden consultar reportes y comentarios; no publiques información que deba mantenerse privada.'
+      )
+    }}
+  </p>
+  <h2>{{ idioma.traducir('Sugerencias con Gemini') }}</h2>
+  <p>
+    {{
+      idioma.traducir(
+        'Al solicitar una sugerencia se envían a Gemini los datos del reporte incluidos en la solicitud. La respuesta es una propuesta: una persona debe revisarla y editarla antes de guardarla. Puede contener errores y no reemplaza la evaluación de un técnico.'
+      )
+    }}
+  </p>
+  <h2>{{ idioma.traducir('Avisos con EmailJS') }}</h2>
+  <p>
+    {{
+      idioma.traducir(
+        'Los avisos administrativos se envían mediante EmailJS al correo configurado. El envío depende del servicio externo; un fallo del correo no elimina el reporte guardado.'
+      )
+    }}
+  </p>
+  <h2>{{ idioma.traducir('Alcance del servicio') }}</h2>
+  <p>
+    {{
+      idioma.traducir(
+        'FixCampus no es un canal de emergencias ni garantiza un plazo de atención. Ante un riesgo inmediato, comunícate con el personal responsable del campus. El entorno de demostración puede reiniciarse y no debe usarse como único respaldo de información importante.'
+      )
+    }}
+  </p>
+  <h2>{{ idioma.traducir('Uso responsable') }}</h2>
+  <p>
+    {{
+      idioma.traducir(
+        'El proyecto toma como referencia el respeto a la privacidad, la prevención de daños y la responsabilidad profesional de los códigos de ética de ACM, IEEE y el Colegio de Ingenieros del Perú.'
+      )
+    }}
+  </p>
+  <nav [attr.aria-label]="idioma.traducir('Referencias de ética')">
+    <a href="https://www.acm.org/code-of-ethics" target="_blank" rel="noopener noreferrer">{{
+      idioma.traducir('ACM')
+    }}</a>
+    <a
+      href="https://www.ieee.org/about/corporate/governance/p7-8.html"
+      target="_blank"
+      rel="noopener noreferrer"
+      >{{ idioma.traducir('IEEE') }}</a
+    >
+    <a href="https://www.cip.org.pe/reglamentos/" target="_blank" rel="noopener noreferrer">{{
+      idioma.traducir('Colegio de Ingenieros del Perú')
+    }}</a>
+  </nav>
+  <p>
+    {{
+      idioma.traducir(
+        'Si necesitas corregir información de una cuenta o reportar un uso indebido, comunícate con el administrador del entorno que estás utilizando.'
+      )
+    }}
+  </p>
+  <a mat-stroked-button routerLink="/">{{ idioma.traducir('Volver al inicio') }}</a>
+</section>

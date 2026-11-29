@@ -1,18 +1,24 @@
 <section class="home-panel">
   <header class="home-panel__cabecera">
     <div>
-      <span class="home-panel__etiqueta">Panel principal · {{ roles }}</span>
-      <h1>Bienvenido, {{ username }}</h1>
-      <p>Selecciona un módulo para gestionar o consultar incidencias del campus.</p>
+      <span class="home-panel__etiqueta"
+        >{{ idioma.traducir('Panel principal ·') }} {{ idioma.traducir(roles) }}</span
+      >
+      <h1>{{ idioma.traducir('Bienvenido,') }} {{ username }}</h1>
+      <p>
+        {{
+          idioma.traducir('Selecciona un módulo para gestionar o consultar incidencias del campus.')
+        }}
+      </p>
     </div>
 
     <div class="home-panel__acciones-principales">
       <a mat-flat-button routerLink="/reportes/listar">
-        <mat-icon>assignment</mat-icon> Ver reportes
+        <mat-icon>assignment</mat-icon> {{ idioma.traducir('Ver reportes') }}
       </a>
       @if (puedeRegistrar) {
         <a mat-stroked-button routerLink="/reportes/insertar">
-          <mat-icon>add_circle_outline</mat-icon> Nuevo reporte
+          <mat-icon>add_circle_outline</mat-icon> {{ idioma.traducir('Nuevo reporte') }}
         </a>
       }
     </div>
@@ -21,66 +27,128 @@
   <div class="home-panel__grid">
     <article class="modulo-card">
       <mat-icon>assignment</mat-icon>
-      <h2>Reportes</h2>
-      <p>Consulta el listado general de incidencias, estados, prioridades y detalles.</p>
-      <a mat-stroked-button routerLink="/reportes/listar">Ir a reportes</a>
+      <h2>{{ idioma.traducir('Reportes') }}</h2>
+      <p>
+        {{
+          idioma.traducir(
+            'Consulta el listado general de incidencias, estados, prioridades y detalles.'
+          )
+        }}
+      </p>
+      <a mat-stroked-button routerLink="/reportes/listar">{{ idioma.traducir('Ir a reportes') }}</a>
     </article>
 
     <article class="modulo-card">
       <mat-icon>chat</mat-icon>
-      <h2>Comentarios</h2>
-      <p>Revisa y registra comentarios de seguimiento en las incidencias del campus.</p>
-      <a mat-stroked-button routerLink="/comentarios/listar">Ir a comentarios</a>
+      <h2>{{ idioma.traducir('Comentarios') }}</h2>
+      <p>
+        {{
+          idioma.traducir(
+            'Revisa y registra comentarios de seguimiento en las incidencias del campus.'
+          )
+        }}
+      </p>
+      <a mat-stroked-button routerLink="/comentarios/listar">{{
+        idioma.traducir('Ir a comentarios')
+      }}</a>
     </article>
 
     <article class="modulo-card">
       <mat-icon>attach_file</mat-icon>
-      <h2>Adjuntos</h2>
-      <p>Consulta evidencias asociadas a los reportes registrados en la plataforma.</p>
-      <a mat-stroked-button routerLink="/adjuntos/listar">Ir a adjuntos</a>
+      <h2>{{ idioma.traducir('Adjuntos') }}</h2>
+      <p>
+        {{
+          idioma.traducir(
+            'Consulta evidencias asociadas a los reportes registrados en la plataforma.'
+          )
+        }}
+      </p>
+      <a mat-stroked-button routerLink="/adjuntos/listar">{{ idioma.traducir('Ir a adjuntos') }}</a>
     </article>
 
     <article class="modulo-card">
       <mat-icon>bar_chart</mat-icon>
-      <h2>Estadísticas</h2>
-      <p>Visualiza reportes analíticos por estado, categoría, prioridad y usuario.</p>
-      <a mat-stroked-button routerLink="/estadisticas/reporte05">Ver estadísticas</a>
+      <h2>{{ idioma.traducir('Estadísticas') }}</h2>
+      <p>
+        {{
+          idioma.traducir(
+            'Visualiza reportes analíticos por estado, categoría, prioridad y usuario.'
+          )
+        }}
+      </p>
+      <a mat-stroked-button routerLink="/estadisticas/reporte05">{{
+        idioma.traducir('Ver estadísticas')
+      }}</a>
     </article>
 
     <article class="modulo-card">
       <mat-icon>category</mat-icon>
-      <h2>Categorías</h2>
-      <p>Consulta los tipos de incidencias clasificados dentro de FixCampus.</p>
-      <a mat-stroked-button routerLink="/categorias/listar">Ver categorías</a>
+      <h2>{{ idioma.traducir('Categorías') }}</h2>
+      <p>
+        {{ idioma.traducir('Consulta los tipos de incidencias clasificados dentro de FixCampus.') }}
+      </p>
+      <a mat-stroked-button routerLink="/categorias/listar">{{
+        idioma.traducir('Ver categorías')
+      }}</a>
     </article>
 
     <article class="modulo-card">
       <mat-icon>location_on</mat-icon>
-      <h2>Ubicaciones</h2>
-      <p>Consulta campus, edificios, pisos y ambientes registrados en el sistema.</p>
-      <a mat-stroked-button routerLink="/ubicaciones/listar">Ver ubicaciones</a>
+      <h2>{{ idioma.traducir('Ubicaciones') }}</h2>
+      <p>
+        {{
+          idioma.traducir(
+            'Consulta campus, edificios, pisos y ambientes registrados en el sistema.'
+          )
+        }}
+      </p>
+      <a mat-stroked-button routerLink="/ubicaciones/listar">{{
+        idioma.traducir('Ver ubicaciones')
+      }}</a>
     </article>
 
     @if (esAdmin) {
       <article class="modulo-card">
         <mat-icon>lightbulb</mat-icon>
-        <h2>Recomendaciones</h2>
-        <p>Gestiona recomendaciones técnicas vinculadas a los reportes del sistema.</p>
-        <a mat-stroked-button routerLink="/recomendaciones/listar">Gestionar recomendaciones</a>
+        <h2>{{ idioma.traducir('Recomendaciones') }}</h2>
+        <p>
+          {{
+            idioma.traducir(
+              'Gestiona recomendaciones técnicas vinculadas a los reportes del sistema.'
+            )
+          }}
+        </p>
+        <a mat-stroked-button routerLink="/recomendaciones/listar">{{
+          idioma.traducir('Gestionar recomendaciones')
+        }}</a>
       </article>
 
       <article class="modulo-card">
         <mat-icon>group</mat-icon>
-        <h2>Usuarios</h2>
-        <p>Administra las cuentas registradas, estados y asignación de roles.</p>
-        <a mat-stroked-button routerLink="/usuarios/listar">Gestionar usuarios</a>
+        <h2>{{ idioma.traducir('Usuarios') }}</h2>
+        <p>
+          {{
+            idioma.traducir('Administra las cuentas registradas, estados y asignación de roles.')
+          }}
+        </p>
+        <a mat-stroked-button routerLink="/usuarios/listar">{{
+          idioma.traducir('Gestionar usuarios')
+        }}</a>
       </article>
 
       <article class="modulo-card">
         <mat-icon>admin_panel_settings</mat-icon>
-        <h2>Roles</h2>
-        <p>Configura los perfiles de acceso y niveles de permiso de la plataforma.</p>
-        <a mat-stroked-button routerLink="/roles/listar">Gestionar roles</a>
+        <h2>{{ idioma.traducir('Roles') }}</h2>
+        <p>
+          {{
+            idioma.traducir(
+              'Configura los perfiles de acceso y niveles de permiso de la plataforma.'
+            )
+          }}
+        </p>
+        <a mat-stroked-button routerLink="/roles/listar">{{
+          idioma.traducir('Gestionar roles')
+        }}</a>
       </article>
     }
   </div>

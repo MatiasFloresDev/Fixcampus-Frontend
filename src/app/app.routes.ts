@@ -1,3 +1,4 @@
+import { Terminoscomponent } from './components/terminoscomponent/terminoscomponent';
 import { Routes } from '@angular/router';
 import { Landingcomponent } from './components/landingcomponent/landingcomponent';
 import { Logincomponent } from './components/logincomponent/logincomponent';
@@ -57,6 +58,7 @@ import { authGuard } from './core/guards/auth-guard';
 import { roleGuard } from './core/guards/role-guard';
 
 export const routes: Routes = [
+  { path: 'terminos', component: Terminoscomponent },
   { path: '', component: Landingcomponent, pathMatch: 'full' },
   { path: 'login', component: Logincomponent },
   { path: 'home', component: Homecomponent, canActivate: [authGuard] },

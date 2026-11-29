@@ -1,13 +1,15 @@
 <section class="usuario-detalle">
   <h1>
-    Detalle del usuario
+    {{ idioma.traducir('Detalle del usuario') }}
     @if (registro) {
       #{{ registro.idUsuario }}
     }
   </h1>
   <div class="usuario-detalle__acciones">
     @if (registro) {
-      <a mat-flat-button [routerLink]="['/usuarios/editar', registro.idUsuario]">Editar</a>
+      <a mat-flat-button [routerLink]="['/usuarios/editar', registro.idUsuario]">{{
+        idioma.traducir('Editar')
+      }}</a>
       <button
         mat-stroked-button
         type="button"
@@ -15,52 +17,56 @@
         (click)="eliminar()"
         [disabled]="eliminando"
       >
-        {{ eliminando ? 'Eliminando…' : 'Eliminar' }}
+        {{ idioma.traducir(eliminando ? 'Eliminando…' : 'Eliminar') }}
       </button>
     }
-    <a mat-stroked-button routerLink="/usuarios/listar">Volver</a>
+    <a mat-stroked-button routerLink="/usuarios/listar">{{ idioma.traducir('Volver') }}</a>
   </div>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
   @if (mensajeRol) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensajeRol }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensajeRol) }}</p>
   }
   @if (cargando) {
-    <p role="status">Cargando usuario…</p>
+    <p role="status">{{ idioma.traducir('Cargando usuario…') }}</p>
   }
   @if (registro) {
     <div class="usuario-detalle__datos">
       <div class="usuario-detalle__campo">
-        <strong class="usuario-detalle__etiqueta">ID</strong>
+        <strong class="usuario-detalle__etiqueta">{{ idioma.traducir('ID') }}</strong>
         <span class="usuario-detalle__valor">{{ registro.idUsuario }}</span>
       </div>
       <div class="usuario-detalle__campo">
-        <strong class="usuario-detalle__etiqueta">Nombre</strong>
+        <strong class="usuario-detalle__etiqueta">{{ idioma.traducir('Nombre') }}</strong>
         <span class="usuario-detalle__valor">{{ registro.nombre }}</span>
       </div>
       <div class="usuario-detalle__campo">
-        <strong class="usuario-detalle__etiqueta">Apellido</strong>
+        <strong class="usuario-detalle__etiqueta">{{ idioma.traducir('Apellido') }}</strong>
         <span class="usuario-detalle__valor">{{ registro.apellido }}</span>
       </div>
       <div class="usuario-detalle__campo">
-        <strong class="usuario-detalle__etiqueta">Correo electrónico</strong>
+        <strong class="usuario-detalle__etiqueta">{{
+          idioma.traducir('Correo electrónico')
+        }}</strong>
         <span class="usuario-detalle__valor">{{ registro.correo }}</span>
       </div>
       <div class="usuario-detalle__campo">
-        <strong class="usuario-detalle__etiqueta">Rol</strong>
+        <strong class="usuario-detalle__etiqueta">{{ idioma.traducir('Rol') }}</strong>
         <span class="usuario-detalle__valor">
-          {{ rol?.nombre || 'Rol no disponible' }} (#{{ registro.rolId }})
+          {{ idioma.traducir(rol?.nombre || 'Rol no disponible') }} (#{{ registro.rolId }})
         </span>
       </div>
       <div class="usuario-detalle__campo">
-        <strong class="usuario-detalle__etiqueta">Estado</strong>
-        <span class="usuario-detalle__valor">{{ registro.estado }}</span>
+        <strong class="usuario-detalle__etiqueta">{{ idioma.traducir('Estado') }}</strong>
+        <span class="usuario-detalle__valor">{{ idioma.traducir(registro.estado) }}</span>
       </div>
       <div class="usuario-detalle__campo">
-        <strong class="usuario-detalle__etiqueta">Fecha de registro</strong>
+        <strong class="usuario-detalle__etiqueta">{{
+          idioma.traducir('Fecha de registro')
+        }}</strong>
         <span class="usuario-detalle__valor">
-          {{ registro.fechaRegistro | date: 'dd/MM/yyyy HH:mm' }}
+          {{ idioma.traducir(registro.fechaRegistro | date: 'dd/MM/yyyy HH:mm') }}
         </span>
       </div>
     </div>

@@ -1,0 +1,30 @@
+.terminos {
+  max-width: 850px;
+  margin: 24px auto;
+  padding: 24px;
+  background: white;
+  border: 1px solid #d4dcdf;
+  border-radius: 12px;
+}
+.terminos p {
+  line-height: 1.65;
+}
+.terminos h1,
+.terminos h2 {
+  color: #0d6a62;
+}
+.terminos h2 {
+  margin-top: 28px;
+  font-size: 1.2rem;
+}
+.terminos nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+@media (max-width: 600px) {
+  .terminos {
+    margin: 12px 0;
+    padding: 16px;
+  }
+}

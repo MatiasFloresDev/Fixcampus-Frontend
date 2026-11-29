@@ -1,45 +1,53 @@
 <section class="reporte-formulario">
   <h1>
-    Editar reporte
+    {{ idioma.traducir('Editar reporte') }}
     @if (encontrado) {
       #{{ id }}
     }
   </h1>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
   @if (mensajeOpciones) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensajeOpciones }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensajeOpciones) }}</p>
   }
-  @if (encontrado && (!categoriasCargadas || !ubicacionesCargadas || !tecnicosCargados) && !mensajeOpciones) {
-    <p role="status">Cargando opciones…</p>
+  @if (
+    encontrado &&
+    (!categoriasCargadas || !ubicacionesCargadas || !tecnicosCargados) &&
+    !mensajeOpciones
+  ) {
+    <p role="status">{{ idioma.traducir('Cargando opciones…') }}</p>
   }
   @if (cargando) {
-    <p role="status">Cargando reporte…</p>
+    <p role="status">{{ idioma.traducir('Cargando reporte…') }}</p>
   }
   @if (encontrado) {
     <form [formGroup]="form" (ngSubmit)="guardar()" class="reporte-formulario__campos">
       <mat-form-field appearance="outline">
-        <mat-label>Título</mat-label>
+        <mat-label>{{ idioma.traducir('Título') }}</mat-label>
         <input matInput formControlName="titulo" maxlength="200" required />
-        <mat-error>Ingrese un título de hasta 200 caracteres, sin dejar solo espacios.</mat-error>
+        <mat-error>{{
+          idioma.traducir('Ingrese un título de hasta 200 caracteres, sin dejar solo espacios.')
+        }}</mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
-        <mat-label>Descripción</mat-label>
+        <mat-label>{{ idioma.traducir('Descripción') }}</mat-label>
         <textarea matInput formControlName="descripcion" rows="4" required></textarea>
-        <mat-error>Ingrese una descripción sin dejar solo espacios.</mat-error>
+        <mat-error>{{
+          idioma.traducir('Ingrese una descripción sin dejar solo espacios.')
+        }}</mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
-        <mat-label>Categoría</mat-label>
+        <mat-label>{{ idioma.traducir('Categoría') }}</mat-label>
         <mat-select formControlName="categoriaId" required>
           @for (categoria of categorias; track categoria.idCategoria) {
             <mat-option [value]="categoria.idCategoria">{{ categoria.nombre }}</mat-option>
           }
         </mat-select>
-        <mat-error>Seleccione una categoría.</mat-error>
+        <mat-error>{{ idioma.traducir('Seleccione una categoría.') }}</mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
-        <mat-label>Ubicación</mat-label>
+        <mat-label>{{ idioma.traducir('Ubicación') }}</mat-label>
         <mat-select formControlName="ubicacionId" required>
           @for (ubicacion of ubicaciones; track ubicacion.idUbicacion) {
             <mat-option [value]="ubicacion.idUbicacion">
@@ -47,17 +55,22 @@
             </mat-option>
           }
         </mat-select>
-        <mat-error>Seleccione una ubicación.</mat-error>
+        <mat-error>{{ idioma.traducir('Seleccione una ubicación.') }}</mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
-        <mat-label>Detalle de ubicación (opcional)</mat-label>
-        <input matInput formControlName="detalleUbicacion" maxlength="255" placeholder="Aula 305" />
-        <mat-error>Máximo 255 caracteres.</mat-error>
+        <mat-label>{{ idioma.traducir('Detalle de ubicación (opcional)') }}</mat-label>
+        <input
+          matInput
+          formControlName="detalleUbicacion"
+          maxlength="255"
+          [placeholder]="idioma.traducir('Aula 305')"
+        />
+        <mat-error>{{ idioma.traducir('Máximo 255 caracteres.') }}</mat-error>
       </mat-form-field>
       <mat-form-field appearance="outline">
-        <mat-label>Técnico asignado (opcional)</mat-label>
+        <mat-label>{{ idioma.traducir('Técnico asignado (opcional)') }}</mat-label>
         <mat-select formControlName="tecnicoAsignadoId" canSelectNullableOptions>
-          <mat-option [value]="null">Sin asignar</mat-option>
+          <mat-option [value]="null">{{ idioma.traducir('Sin asignar') }}</mat-option>
           @for (tecnico of tecnicos; track tecnico.idUsuario) {
             <mat-option [value]="tecnico.idUsuario">
               {{ tecnico.nombre }} {{ tecnico.apellido }}
@@ -66,38 +79,41 @@
         </mat-select>
       </mat-form-field>
       <mat-form-field appearance="outline">
-        <mat-label>Prioridad (opcional)</mat-label>
+        <mat-label>{{ idioma.traducir('Prioridad (opcional)') }}</mat-label>
         <mat-select formControlName="prioridad" canSelectNullableOptions>
-          <mat-option [value]="null">Sin asignar</mat-option>
-          <mat-option value="ALTA">Alta</mat-option>
-          <mat-option value="MEDIA">Media</mat-option>
-          <mat-option value="BAJA">Baja</mat-option>
+          <mat-option [value]="null">{{ idioma.traducir('Sin asignar') }}</mat-option>
+          <mat-option value="ALTA">{{ idioma.traducir('Alta') }}</mat-option>
+          <mat-option value="MEDIA">{{ idioma.traducir('Media') }}</mat-option>
+          <mat-option value="BAJA">{{ idioma.traducir('Baja') }}</mat-option>
         </mat-select>
       </mat-form-field>
       <mat-form-field appearance="outline">
-        <mat-label>Estado</mat-label>
+        <mat-label>{{ idioma.traducir('Estado') }}</mat-label>
         <mat-select formControlName="estado" required>
-          <mat-option value="PENDIENTE">Pendiente</mat-option>
-          <mat-option value="RESUELTO">Resuelto</mat-option>
+          <mat-option value="PENDIENTE">{{ idioma.traducir('Pendiente') }}</mat-option>
+          <mat-option value="RESUELTO">{{ idioma.traducir('Resuelto') }}</mat-option>
         </mat-select>
-        <mat-error>Seleccione un estado.</mat-error>
+        <mat-error>{{ idioma.traducir('Seleccione un estado.') }}</mat-error>
       </mat-form-field>
       <div class="reporte-formulario__acciones">
         <button
           mat-flat-button
           type="submit"
           [disabled]="
-            guardando || form.invalid || !categoriasCargadas ||
-            !ubicacionesCargadas || !tecnicosCargados
+            guardando ||
+            form.invalid ||
+            !categoriasCargadas ||
+            !ubicacionesCargadas ||
+            !tecnicosCargados
           "
         >
-          {{ guardando ? 'Guardando…' : 'Guardar' }}
+          {{ idioma.traducir(guardando ? 'Guardando…' : 'Guardar') }}
         </button>
-        <a mat-stroked-button routerLink="/reportes/listar">Volver</a>
+        <a mat-stroked-button routerLink="/reportes/listar">{{ idioma.traducir('Volver') }}</a>
       </div>
     </form>
   }
   @if (!cargando && !encontrado) {
-    <a mat-stroked-button routerLink="/reportes/listar">Volver</a>
+    <a mat-stroked-button routerLink="/reportes/listar">{{ idioma.traducir('Volver') }}</a>
   }
 </section>

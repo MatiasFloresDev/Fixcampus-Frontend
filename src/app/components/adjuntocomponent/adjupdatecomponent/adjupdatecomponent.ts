@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -23,6 +24,7 @@ export class Adjupdatecomponent implements OnInit {
   encontrado = false;
 
   constructor(
+    public idioma: Idiomaservice,
     private fb: FormBuilder,
     private service: Adjuntoservice,
     private route: ActivatedRoute,
@@ -30,7 +32,10 @@ export class Adjupdatecomponent implements OnInit {
     private cdr: ChangeDetectorRef,
   ) {
     this.form = this.fb.group({
-      nombreArchivo: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(255)]],
+      nombreArchivo: [
+        '',
+        [Validators.required, Validators.pattern(/\S/), Validators.maxLength(255)],
+      ],
       urlArchivo: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(500)]],
       tipoArchivo: ['', [Validators.maxLength(100)]],
     });
@@ -40,7 +45,7 @@ export class Adjupdatecomponent implements OnInit {
     this.id = Number(this.route.snapshot.paramMap.get('id'));
     if (!Number.isInteger(this.id) || this.id <= 0) {
       this.cargando = false;
-      this.mensaje = 'El ID del registro no es válido.';
+      this.mensaje = this.idioma.traducir('El ID del registro no es válido.');
       return;
     }
     this.service.buscarPorId(this.id).subscribe({
@@ -52,7 +57,7 @@ export class Adjupdatecomponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-        this.mensaje = 'No se pudo cargar el adjunto.';
+        this.mensaje = this.idioma.traducir('No se pudo cargar el adjunto.');
         this.cdr.markForCheck();
       },
     });
@@ -61,7 +66,7 @@ export class Adjupdatecomponent implements OnInit {
   guardar(): void {
     if (this.guardando || !this.encontrado) return;
     if (this.form.invalid) {
-      this.mensaje = 'Revise los campos del formulario.';
+      this.mensaje = this.idioma.traducir('Revise los campos del formulario.');
       return;
     }
     const dto: AdjuntoDTOUpdate = {
@@ -77,7 +82,7 @@ export class Adjupdatecomponent implements OnInit {
       },
       error: () => {
         this.guardando = false;
-        this.mensaje = 'No se pudo guardar el adjunto.';
+        this.mensaje = this.idioma.traducir('No se pudo guardar el adjunto.');
         this.cdr.markForCheck();
       },
     });

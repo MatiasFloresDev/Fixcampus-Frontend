@@ -1,2 +1,8 @@
+<a class="fc-saltar" href="#contenido">{{ idioma.traducir('Ir al contenido') }}</a>
 <app-menucomponent></app-menucomponent>
-<main class="fc-contenido" id="contenido"><router-outlet></router-outlet></main>
+<main class="fc-contenido" id="contenido" tabindex="-1"><router-outlet></router-outlet></main>
+
+<footer class="fc-pie">
+  <span>{{ idioma.traducir('FixCampus') }}</span
+  ><a routerLink="/terminos">{{ idioma.traducir('Términos de uso') }}</a>
+</footer>

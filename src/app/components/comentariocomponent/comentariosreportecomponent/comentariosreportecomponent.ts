@@ -1,11 +1,5 @@
-import {
-  ChangeDetectorRef,
-  Component,
-  EventEmitter,
-  Input,
-  OnInit,
-  Output,
-} from '@angular/core';
+import { Idiomaservice } from '../../../services/idiomaservice';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -39,6 +33,7 @@ export class Comentariosreportecomponent implements OnInit {
   mensajeComentario = '';
 
   constructor(
+    public idioma: Idiomaservice,
     private comentarioService: Comentarioservice,
     private loginService: Loginservice,
     private fb: FormBuilder,
@@ -59,12 +54,14 @@ export class Comentariosreportecomponent implements OnInit {
 
   nombreUsuario(id: number): string {
     const usuario = this.usuarios.find((usuario) => usuario.idUsuario === id);
-    return usuario ? `${usuario.nombre} ${usuario.apellido}` : 'No disponible';
+    return usuario
+      ? `${usuario.nombre} ${usuario.apellido}`
+      : this.idioma.traducir('No disponible');
   }
 
   listarComentarios(): void {
     if (!Number.isInteger(this.reporteId) || this.reporteId <= 0) {
-      this.mensajeComentarios = 'El ID del reporte no es válido.';
+      this.mensajeComentarios = this.idioma.traducir('El ID del reporte no es válido.');
       return;
     }
     this.cargandoComentarios = true;
@@ -77,7 +74,7 @@ export class Comentariosreportecomponent implements OnInit {
       },
       error: () => {
         this.cargandoComentarios = false;
-        this.mensajeComentarios = 'No se pudieron cargar los comentarios.';
+        this.mensajeComentarios = this.idioma.traducir('No se pudieron cargar los comentarios.');
         this.cdr.markForCheck();
       },
     });
@@ -93,7 +90,7 @@ export class Comentariosreportecomponent implements OnInit {
       return;
     }
     if (this.form.invalid) {
-      this.mensajeComentario = 'Ingrese un comentario.';
+      this.mensajeComentario = this.idioma.traducir('Ingrese un comentario.');
       return;
     }
     const dto: ComentarioDTOInsert = {
@@ -115,7 +112,7 @@ export class Comentariosreportecomponent implements OnInit {
       error: () => {
         this.guardandoComentario = false;
         this.guardandoChange.emit(false);
-        this.mensajeComentario = 'No se pudo guardar el comentario.';
+        this.mensajeComentario = this.idioma.traducir('No se pudo guardar el comentario.');
         this.cdr.markForCheck();
       },
     });

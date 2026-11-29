@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
@@ -29,6 +30,7 @@ export class Clistcomponent implements OnInit {
   }
 
   constructor(
+    public idioma: Idiomaservice,
     private service: Categoriaservice,
     private loginService: Loginservice,
     private cdr: ChangeDetectorRef,
@@ -53,7 +55,7 @@ export class Clistcomponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-        this.mensaje = 'No se pudieron cargar los registros.';
+        this.mensaje = this.idioma.traducir('No se pudieron cargar los registros.');
         this.cdr.markForCheck();
       },
     });
@@ -64,7 +66,9 @@ export class Clistcomponent implements OnInit {
       return;
     }
 
-    const confirmado = confirm('¿Eliminar esta categoría? Esta acción no se puede deshacer.');
+    const confirmado = confirm(
+      this.idioma.traducir('¿Eliminar esta categoría? Esta acción no se puede deshacer.'),
+    );
 
     if (!confirmado) {
       return;
@@ -79,7 +83,7 @@ export class Clistcomponent implements OnInit {
       },
       error: () => {
         this.eliminando = false;
-        this.mensaje = 'No se pudo eliminar el registro.';
+        this.mensaje = this.idioma.traducir('No se pudo eliminar el registro.');
         this.cdr.markForCheck();
       },
     });

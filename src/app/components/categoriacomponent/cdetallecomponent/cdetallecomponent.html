@@ -1,13 +1,15 @@
 <section class="categoria-detalle">
   <h1>
-    Detalle de la categoría
+    {{ idioma.traducir('Detalle de la categoría') }}
     @if (registro) {
       #{{ registro.idCategoria }}
     }
   </h1>
   <div class="categoria-detalle__acciones">
     @if (registro && esAdmin) {
-      <a mat-flat-button [routerLink]="['/categorias/editar', registro.idCategoria]">Editar</a>
+      <a mat-flat-button [routerLink]="['/categorias/editar', registro.idCategoria]">{{
+        idioma.traducir('Editar')
+      }}</a>
       <button
         mat-stroked-button
         type="button"
@@ -15,30 +17,32 @@
         (click)="eliminar()"
         [disabled]="eliminando"
       >
-        {{ eliminando ? 'Eliminando…' : 'Eliminar' }}
+        {{ idioma.traducir(eliminando ? 'Eliminando…' : 'Eliminar') }}
       </button>
     }
-    <a mat-stroked-button routerLink="/categorias/listar">Volver</a>
+    <a mat-stroked-button routerLink="/categorias/listar">{{ idioma.traducir('Volver') }}</a>
   </div>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
   @if (cargando) {
-    <p role="status">Cargando registro…</p>
+    <p role="status">{{ idioma.traducir('Cargando registro…') }}</p>
   }
   @if (registro) {
     <div class="categoria-detalle__datos">
       <div class="categoria-detalle__campo">
-        <strong class="categoria-detalle__etiqueta">ID</strong>
+        <strong class="categoria-detalle__etiqueta">{{ idioma.traducir('ID') }}</strong>
         <span class="categoria-detalle__valor">{{ registro.idCategoria }}</span>
       </div>
       <div class="categoria-detalle__campo">
-        <strong class="categoria-detalle__etiqueta">Nombre</strong>
+        <strong class="categoria-detalle__etiqueta">{{ idioma.traducir('Nombre') }}</strong>
         <span class="categoria-detalle__valor">{{ registro.nombre }}</span>
       </div>
       <div class="categoria-detalle__campo">
-        <strong class="categoria-detalle__etiqueta">Descripción</strong>
-        <span class="categoria-detalle__valor">{{ registro.descripcion || 'Sin especificar' }}</span>
+        <strong class="categoria-detalle__etiqueta">{{ idioma.traducir('Descripción') }}</strong>
+        <span class="categoria-detalle__valor">{{
+          idioma.traducir(registro.descripcion || 'Sin especificar')
+        }}</span>
       </div>
     </div>
   }

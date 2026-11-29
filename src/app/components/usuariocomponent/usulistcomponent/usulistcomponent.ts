@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
@@ -32,6 +33,7 @@ export class Usulistcomponent implements OnInit {
   }
 
   constructor(
+    public idioma: Idiomaservice,
     private service: Usuarioservice,
     private rolService: Rolservice,
     private cdr: ChangeDetectorRef,
@@ -53,7 +55,7 @@ export class Usulistcomponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-        this.mensaje = 'No se pudieron cargar los registros.';
+        this.mensaje = this.idioma.traducir('No se pudieron cargar los registros.');
         this.cdr.markForCheck();
       },
     });
@@ -66,7 +68,7 @@ export class Usulistcomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeRoles = 'No se pudieron cargar los nombres de los roles.';
+        this.mensajeRoles = this.idioma.traducir('No se pudieron cargar los nombres de los roles.');
         this.cdr.markForCheck();
       },
     });
@@ -74,7 +76,7 @@ export class Usulistcomponent implements OnInit {
 
   nombreRol(id: number): string {
     const rol = this.roles.find((rol) => rol.idRol === id);
-    return rol?.nombre || 'Rol no disponible';
+    return rol?.nombre || this.idioma.traducir('Rol no disponible');
   }
 
   eliminar(registro: UsuarioDTOList): void {
@@ -82,7 +84,9 @@ export class Usulistcomponent implements OnInit {
       return;
     }
 
-    const confirmado = confirm('¿Eliminar este usuario? Esta acción no se puede deshacer.');
+    const confirmado = confirm(
+      this.idioma.traducir('¿Eliminar este usuario? Esta acción no se puede deshacer.'),
+    );
 
     if (!confirmado) {
       return;
@@ -97,7 +101,7 @@ export class Usulistcomponent implements OnInit {
       },
       error: () => {
         this.eliminando = false;
-        this.mensaje = 'No se pudo eliminar el usuario.';
+        this.mensaje = this.idioma.traducir('No se pudo eliminar el usuario.');
         this.cdr.markForCheck();
       },
     });

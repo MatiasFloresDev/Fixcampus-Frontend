@@ -1,17 +1,54 @@
 <section class="container">
-  <h2>Recomendaciones por prioridad del reporte</h2>
+  <h2>{{ idioma.traducir('Recomendaciones por prioridad del reporte') }}</h2>
   <p class="grafico-leyenda">
-    Distribución de recomendaciones técnicas generadas según el nivel de prioridad del reporte
-    asociado.
+    {{
+      idioma.traducir(
+        'Distribución de recomendaciones técnicas generadas según el nivel de prioridad del reporte asociado.'
+      )
+    }}
   </p>
 
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error estado-texto" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error estado-texto" role="alert">
+      {{ idioma.traducir(mensaje) }}
+    </p>
   }
 
   @if (lista.length > 0) {
     <div class="grafico">
-      <canvas baseChart [type]="chartType" [data]="chartData" [options]="chartOptions"></canvas>
+      <canvas
+        role="img"
+        [attr.aria-label]="idioma.traducir('Recomendaciones por prioridad del reporte')"
+        aria-describedby="datos-reporte03"
+        baseChart
+        [type]="chartType"
+        [data]="chartData"
+        [options]="chartOptions"
+      ></canvas>
+    </div>
+
+    <div class="fc-datos-grafico" id="datos-reporte03">
+      <table>
+        <caption>
+          {{
+            idioma.traducir('Datos del gráfico')
+          }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ idioma.traducir('Prioridad') }}</th>
+            <th scope="col">{{ idioma.traducir('Cantidad') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of lista; track $index) {
+            <tr>
+              <td>{{ idioma.traducir(item.prioridad) }}</td>
+              <td>{{ item.cantidad }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
     </div>
   }
 </section>

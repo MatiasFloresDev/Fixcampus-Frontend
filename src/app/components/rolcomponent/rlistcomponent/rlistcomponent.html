@@ -1,43 +1,43 @@
 <section class="rol-lista">
   <div class="rol-lista__cabecera">
-    <h1>Listado de roles</h1>
-    <a mat-flat-button routerLink="/roles/insertar">Registrar rol</a>
+    <h1>{{ idioma.traducir('Listado de roles') }}</h1>
+    <a mat-flat-button routerLink="/roles/insertar">{{ idioma.traducir('Registrar rol') }}</a>
   </div>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
   @if (cargando) {
-    <p role="status">Cargando registros…</p>
+    <p role="status">{{ idioma.traducir('Cargando registros…') }}</p>
   } @else if (dataSource.data.length > 0) {
     <div class="rol-lista__tabla">
       <table mat-table [dataSource]="dataSource">
         <ng-container matColumnDef="idRol">
-          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('ID') }}</th>
           <td mat-cell *matCellDef="let registro">{{ registro.idRol }}</td>
         </ng-container>
         <ng-container matColumnDef="nombre">
-          <th mat-header-cell *matHeaderCellDef>Nombre</th>
+          <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('Nombre') }}</th>
           <td mat-cell *matCellDef="let registro">{{ registro.nombre }}</td>
         </ng-container>
         <ng-container matColumnDef="nivelAcceso">
-          <th mat-header-cell *matHeaderCellDef>Nivel de acceso</th>
-          <td mat-cell *matCellDef="let registro">{{ registro.nivelAcceso }}</td>
+          <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('Nivel de acceso') }}</th>
+          <td mat-cell *matCellDef="let registro">{{ idioma.traducir(registro.nivelAcceso) }}</td>
         </ng-container>
         <ng-container matColumnDef="acciones">
-          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+          <th mat-header-cell *matHeaderCellDef>{{ idioma.traducir('Acciones') }}</th>
           <td mat-cell *matCellDef="let registro">
             <div class="rol-lista__acciones">
               <a
                 mat-icon-button
                 [routerLink]="['/roles/detalle', registro.idRol]"
-                [attr.aria-label]="'Ver detalle del registro ' + registro.idRol"
+                [attr.aria-label]="idioma.traducir('Ver detalle del registro ') + registro.idRol"
               >
                 <mat-icon>visibility</mat-icon>
               </a>
               <a
                 mat-icon-button
                 [routerLink]="['/roles/editar', registro.idRol]"
-                [attr.aria-label]="'Editar registro ' + registro.idRol"
+                [attr.aria-label]="idioma.traducir('Editar registro ') + registro.idRol"
               >
                 <mat-icon>edit</mat-icon>
               </a>
@@ -46,7 +46,7 @@
                 type="button"
                 (click)="eliminar(registro)"
                 [disabled]="eliminando"
-                [attr.aria-label]="'Eliminar registro ' + registro.idRol"
+                [attr.aria-label]="idioma.traducir('Eliminar registro ') + registro.idRol"
                 class="rol-lista__eliminar"
               >
                 <mat-icon>delete</mat-icon>
@@ -61,10 +61,10 @@
         [pageSize]="8"
         [pageSizeOptions]="[5, 8, 10, 20]"
         showFirstLastButtons
-        aria-label="Seleccionar página"
+        [attr.aria-label]="idioma.traducir('Seleccionar página')"
       ></mat-paginator>
     </div>
   } @else if (!mensaje) {
-    <p>No hay registros de roles disponibles.</p>
+    <p>{{ idioma.traducir('No hay registros de roles disponibles.') }}</p>
   }
 </section>

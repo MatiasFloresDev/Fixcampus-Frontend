@@ -3,61 +3,101 @@
     <a
       class="menu__marca"
       [routerLink]="isAuthenticated ? '/home' : '/'"
-      aria-label="FixCampus, inicio"
+      [attr.aria-label]="idioma.traducir('FixCampus, inicio')"
     >
-      <mat-icon>school</mat-icon>FixCampus
+      <mat-icon>school</mat-icon>{{ idioma.traducir('FixCampus') }}
     </a>
 
     @if (isAuthenticated) {
-      <nav class="menu__navegacion" aria-label="Navegación principal">
-        <a mat-button routerLink="/home">Inicio</a>
-        <a mat-button routerLink="/reportes/listar">Reportes</a>
-        <button mat-button type="button" [matMenuTriggerFor]="relacionados">Relacionados</button>
-        <button mat-button type="button" [matMenuTriggerFor]="estadisticas">Estadísticas</button>
+      <nav class="menu__navegacion" [attr.aria-label]="idioma.traducir('Navegación principal')">
+        <a mat-button routerLink="/home">{{ idioma.traducir('Inicio') }}</a>
+        <a mat-button routerLink="/reportes/listar">{{ idioma.traducir('Reportes') }}</a>
+        <button mat-button type="button" [matMenuTriggerFor]="relacionados">
+          {{ idioma.traducir('Relacionados') }}
+        </button>
+        <button mat-button type="button" [matMenuTriggerFor]="estadisticas">
+          {{ idioma.traducir('Estadísticas') }}
+        </button>
         @if (esAdmin) {
           <button mat-button type="button" [matMenuTriggerFor]="administracion">
-            Administración
+            {{ idioma.traducir('Administración') }}
           </button>
         }
-        <span class="menu__usuario">{{ username }} ({{ roles }})</span>
-        <button mat-stroked-button type="button" (click)="cerrarSesion()">Cerrar sesión</button>
+        <span class="menu__usuario">{{ username }} ({{ idioma.traducir(roles) }})</span>
+        <button mat-stroked-button type="button" (click)="cerrarSesion()">
+          {{ idioma.traducir('Cerrar sesión') }}
+        </button>
       </nav>
     } @else {
-      <nav class="menu__navegacion" aria-label="Navegación principal">
-        <a mat-flat-button routerLink="/login">Iniciar sesión</a>
+      <nav class="menu__navegacion" [attr.aria-label]="idioma.traducir('Navegación principal')">
+        <a mat-flat-button routerLink="/login">{{ idioma.traducir('Iniciar sesión') }}</a>
       </nav>
     }
+    <label class="menu__idioma"
+      >{{ idioma.traducir('Idioma') }}
+      <select
+        #selectorIdioma
+        [value]="idioma.idioma"
+        (change)="idioma.cambiarIdioma(selectorIdioma.value)"
+        [attr.aria-label]="idioma.traducir('Idioma')"
+      >
+        <option value="es_419">{{ idioma.traducir('Español') }}</option>
+        <option value="en_US">{{ idioma.traducir('English') }}</option>
+      </select>
+    </label>
   </mat-toolbar>
 
   <mat-menu #relacionados="matMenu">
-    <a mat-menu-item routerLink="/comentarios/listar">Comentarios</a>
-    <a mat-menu-item routerLink="/adjuntos/listar">Adjuntos</a>
-    <a mat-menu-item routerLink="/categorias/listar">Categorías</a>
-    <a mat-menu-item routerLink="/ubicaciones/listar">Ubicaciones</a>
+    <a mat-menu-item routerLink="/comentarios/listar">{{ idioma.traducir('Comentarios') }}</a>
+    <a mat-menu-item routerLink="/adjuntos/listar">{{ idioma.traducir('Adjuntos') }}</a>
+    <a mat-menu-item routerLink="/categorias/listar">{{ idioma.traducir('Categorías') }}</a>
+    <a mat-menu-item routerLink="/ubicaciones/listar">{{ idioma.traducir('Ubicaciones') }}</a>
     @if (puedeVerRecomendaciones) {
-      <a mat-menu-item routerLink="/recomendaciones/listar">Recomendaciones</a>
+      <a mat-menu-item routerLink="/recomendaciones/listar">{{
+        idioma.traducir('Recomendaciones')
+      }}</a>
     }
   </mat-menu>
 
   <mat-menu #estadisticas="matMenu">
     @if (esAdmin) {
-      <a mat-menu-item routerLink="/estadisticas/reporte01">1. Incidencias por categoría</a>
-      <a mat-menu-item routerLink="/estadisticas/reporte02">2. Incidencias por usuario y mes</a>
-      <a mat-menu-item routerLink="/estadisticas/reporte03">3. Recomendaciones por prioridad</a>
-      <a mat-menu-item routerLink="/estadisticas/reporte04">4. Usuarios por rol</a>
+      <a mat-menu-item routerLink="/estadisticas/reporte01">{{
+        idioma.traducir('1. Incidencias por categoría')
+      }}</a>
+      <a mat-menu-item routerLink="/estadisticas/reporte02">{{
+        idioma.traducir('2. Incidencias por usuario y mes')
+      }}</a>
+      <a mat-menu-item routerLink="/estadisticas/reporte03">{{
+        idioma.traducir('3. Recomendaciones por prioridad')
+      }}</a>
+      <a mat-menu-item routerLink="/estadisticas/reporte04">{{
+        idioma.traducir('4. Usuarios por rol')
+      }}</a>
     }
-    <a mat-menu-item routerLink="/estadisticas/reporte05">5. Reportes por estado</a>
-    <a mat-menu-item routerLink="/estadisticas/reporte06">6. Reportes por categoría</a>
-    <a mat-menu-item routerLink="/estadisticas/reporte07">7. Reportes por prioridad</a>
-    <a mat-menu-item routerLink="/estadisticas/reporte08">8. Reportes por correo / Míos</a>
+    <a mat-menu-item routerLink="/estadisticas/reporte05">{{
+      idioma.traducir('5. Reportes por estado')
+    }}</a>
+    <a mat-menu-item routerLink="/estadisticas/reporte06">{{
+      idioma.traducir('6. Reportes por categoría')
+    }}</a>
+    <a mat-menu-item routerLink="/estadisticas/reporte07">{{
+      idioma.traducir('7. Reportes por prioridad')
+    }}</a>
+    <a mat-menu-item routerLink="/estadisticas/reporte08">{{
+      idioma.traducir('8. Reportes por correo / Míos')
+    }}</a>
     @if (esAdmin) {
-      <a mat-menu-item routerLink="/estadisticas/reporte09">9. Recomendaciones (filtro)</a>
-      <a mat-menu-item routerLink="/estadisticas/reporte10">10. Usuarios por nombre</a>
+      <a mat-menu-item routerLink="/estadisticas/reporte09">{{
+        idioma.traducir('9. Recomendaciones (filtro)')
+      }}</a>
+      <a mat-menu-item routerLink="/estadisticas/reporte10">{{
+        idioma.traducir('10. Usuarios por nombre')
+      }}</a>
     }
   </mat-menu>
 
   <mat-menu #administracion="matMenu">
-    <a mat-menu-item routerLink="/usuarios/listar">Usuarios</a>
-    <a mat-menu-item routerLink="/roles/listar">Roles</a>
+    <a mat-menu-item routerLink="/usuarios/listar">{{ idioma.traducir('Usuarios') }}</a>
+    <a mat-menu-item routerLink="/roles/listar">{{ idioma.traducir('Roles') }}</a>
   </mat-menu>
 </header>

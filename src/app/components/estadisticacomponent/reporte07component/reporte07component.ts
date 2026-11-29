@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -40,6 +41,7 @@ export class Reporte07component {
   }
 
   constructor(
+    public idioma: Idiomaservice,
     private rS: Reporteservice,
     private cdr: ChangeDetectorRef,
   ) {}
@@ -48,7 +50,7 @@ export class Reporte07component {
     this.dataSource.paginator?.firstPage();
     if (!this.prioridadSeleccionada) {
       this.dataSource.data = [];
-      this.mensaje = 'Seleccione una prioridad.';
+      this.mensaje = this.idioma.traducir('Seleccione una prioridad.');
       return;
     }
 
@@ -58,13 +60,16 @@ export class Reporte07component {
     this.rS.buscarPorPrioridad(this.prioridadSeleccionada).subscribe({
       next: (data) => {
         this.dataSource.data = [...data];
-        this.mensaje = data.length === 0 ? 'No se encontraron reportes para esta prioridad.' : '';
+        this.mensaje =
+          data.length === 0
+            ? this.idioma.traducir('No se encontraron reportes para esta prioridad.')
+            : '';
         this.cdr.detectChanges();
       },
       error: (error) => {
-        console.error('Error al buscar por prioridad:', error);
+        console.error(this.idioma.traducir('Error al buscar por prioridad:'), error);
         this.dataSource.data = [];
-        this.mensaje = 'Error al realizar la búsqueda.';
+        this.mensaje = this.idioma.traducir('Error al realizar la búsqueda.');
         this.cdr.detectChanges();
       },
     });

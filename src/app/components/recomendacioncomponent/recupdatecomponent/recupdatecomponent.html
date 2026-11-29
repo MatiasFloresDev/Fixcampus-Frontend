@@ -1,54 +1,58 @@
 <section class="recomendacion-formulario">
   <h1>
-    Editar recomendación
+    {{ idioma.traducir('Editar recomendación') }}
     @if (encontrado) {
       #{{ id }}
     }
   </h1>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
   @if (cargando) {
-    <p role="status">Cargando registro…</p>
+    <p role="status">{{ idioma.traducir('Cargando registro…') }}</p>
   }
   @if (encontrado) {
     <form [formGroup]="form" (ngSubmit)="guardar()" class="recomendacion-formulario__campos">
       <mat-form-field appearance="outline">
-        <mat-label>Título sugerido</mat-label>
+        <mat-label>{{ idioma.traducir('Título sugerido') }}</mat-label>
         <input matInput formControlName="tituloSugerido" maxlength="200" required />
-        <mat-error>Complete este campo sin dejar solo espacios. Máximo 200 caracteres.</mat-error>
+        <mat-error>{{
+          idioma.traducir('Complete este campo sin dejar solo espacios. Máximo 200 caracteres.')
+        }}</mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
-        <mat-label>Resumen</mat-label>
+        <mat-label>{{ idioma.traducir('Resumen') }}</mat-label>
         <textarea matInput formControlName="resumen" required rows="3"></textarea>
-        <mat-error>Complete este campo sin dejar solo espacios.</mat-error>
+        <mat-error>{{ idioma.traducir('Complete este campo sin dejar solo espacios.') }}</mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
-        <mat-label>Prioridad sugerida</mat-label>
+        <mat-label>{{ idioma.traducir('Prioridad sugerida') }}</mat-label>
         <mat-select formControlName="prioridadSugerida" required>
           @for (p of prioridades; track p.value) {
-            <mat-option [value]="p.value">{{ p.viewValue }}</mat-option>
+            <mat-option [value]="p.value">{{ idioma.traducir(p.viewValue) }}</mat-option>
           }
         </mat-select>
-        <mat-error>Seleccione una prioridad.</mat-error>
+        <mat-error>{{ idioma.traducir('Seleccione una prioridad.') }}</mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
-        <mat-label>Justificación</mat-label>
+        <mat-label>{{ idioma.traducir('Justificación') }}</mat-label>
         <textarea matInput formControlName="justificacion" required rows="3"></textarea>
-        <mat-error>Complete este campo sin dejar solo espacios.</mat-error>
+        <mat-error>{{ idioma.traducir('Complete este campo sin dejar solo espacios.') }}</mat-error>
       </mat-form-field>
 
       <div class="recomendacion-formulario__acciones">
         <button mat-flat-button type="submit" [disabled]="guardando || form.invalid">
-          {{ guardando ? 'Guardando…' : 'Guardar' }}
+          {{ idioma.traducir(guardando ? 'Guardando…' : 'Guardar') }}
         </button>
-        <a mat-stroked-button routerLink="/recomendaciones/listar">Cancelar</a>
+        <a mat-stroked-button routerLink="/recomendaciones/listar">{{
+          idioma.traducir('Cancelar')
+        }}</a>
       </div>
     </form>
   } @else if (!cargando) {
-    <a mat-stroked-button routerLink="/recomendaciones/listar">Volver</a>
+    <a mat-stroked-button routerLink="/recomendaciones/listar">{{ idioma.traducir('Volver') }}</a>
   }
 </section>

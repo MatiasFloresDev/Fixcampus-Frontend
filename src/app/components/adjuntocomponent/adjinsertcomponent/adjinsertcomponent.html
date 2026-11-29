@@ -1,18 +1,22 @@
 <section class="adjunto-formulario">
-  <h1>Registrar adjunto</h1>
+  <h1>{{ idioma.traducir('Registrar adjunto') }}</h1>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
-  <p>Máximo tres evidencias por reporte. El archivo se registra mediante su URL.</p>
+  <p>
+    {{
+      idioma.traducir('Máximo tres evidencias por reporte. El archivo se registra mediante su URL.')
+    }}
+  </p>
   @if (mensajeReportes) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensajeReportes }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensajeReportes) }}</p>
   }
   @if (!reportesCargados && !mensajeReportes) {
-    <p role="status">Cargando reportes…</p>
+    <p role="status">{{ idioma.traducir('Cargando reportes…') }}</p>
   }
   <form [formGroup]="form" (ngSubmit)="guardar()" class="adjunto-formulario__campos">
     <mat-form-field appearance="outline">
-      <mat-label>Reporte</mat-label>
+      <mat-label>{{ idioma.traducir('Reporte') }}</mat-label>
       <mat-select formControlName="reporteId" required>
         @for (reporte of reportes; track reporte.idReporte) {
           <mat-option [value]="reporte.idReporte">
@@ -20,25 +24,29 @@
           </mat-option>
         }
       </mat-select>
-      <mat-error>Seleccione un reporte.</mat-error>
+      <mat-error>{{ idioma.traducir('Seleccione un reporte.') }}</mat-error>
       @if (reportesCargados && reportes.length === 0) {
-        <mat-hint>No hay reportes disponibles.</mat-hint>
+        <mat-hint>{{ idioma.traducir('No hay reportes disponibles.') }}</mat-hint>
       }
     </mat-form-field>
     <mat-form-field appearance="outline">
-      <mat-label>Nombre del archivo</mat-label>
+      <mat-label>{{ idioma.traducir('Nombre del archivo') }}</mat-label>
       <input matInput formControlName="nombreArchivo" maxlength="255" required />
-      <mat-error>Complete este campo sin dejar solo espacios. Máximo 255 caracteres.</mat-error>
+      <mat-error>{{
+        idioma.traducir('Complete este campo sin dejar solo espacios. Máximo 255 caracteres.')
+      }}</mat-error>
     </mat-form-field>
     <mat-form-field appearance="outline">
-      <mat-label>URL del archivo</mat-label>
+      <mat-label>{{ idioma.traducir('URL del archivo') }}</mat-label>
       <input matInput formControlName="urlArchivo" maxlength="500" required type="url" />
-      <mat-error>Complete este campo sin dejar solo espacios. Máximo 500 caracteres.</mat-error>
+      <mat-error>{{
+        idioma.traducir('Complete este campo sin dejar solo espacios. Máximo 500 caracteres.')
+      }}</mat-error>
     </mat-form-field>
     <mat-form-field appearance="outline">
-      <mat-label>Tipo del archivo (opcional)</mat-label>
+      <mat-label>{{ idioma.traducir('Tipo del archivo (opcional)') }}</mat-label>
       <input matInput formControlName="tipoArchivo" maxlength="100" />
-      <mat-error> Máximo 100 caracteres.</mat-error>
+      <mat-error> {{ idioma.traducir('Máximo 100 caracteres.') }}</mat-error>
     </mat-form-field>
     <div class="adjunto-formulario__acciones">
       <button
@@ -46,9 +54,9 @@
         type="submit"
         [disabled]="guardando || form.invalid || !reportesCargados"
       >
-        {{ guardando ? 'Guardando…' : 'Guardar' }}
+        {{ idioma.traducir(guardando ? 'Guardando…' : 'Guardar') }}
       </button>
-      <a mat-stroked-button routerLink="/adjuntos/listar">Cancelar</a>
+      <a mat-stroked-button routerLink="/adjuntos/listar">{{ idioma.traducir('Cancelar') }}</a>
     </div>
   </form>
 </section>

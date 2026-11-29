@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -38,6 +39,7 @@ export class Reporte06component implements OnInit {
   }
 
   constructor(
+    public idioma: Idiomaservice,
     private rS: Reporteservice,
     private cS: Categoriaservice,
     private cdr: ChangeDetectorRef,
@@ -50,7 +52,7 @@ export class Reporte06component implements OnInit {
         this.cdr.detectChanges();
       },
       error: () => {
-        this.mensaje = 'No se pudieron cargar las categorías.';
+        this.mensaje = this.idioma.traducir('No se pudieron cargar las categorías.');
         this.cdr.detectChanges();
       },
     });
@@ -60,7 +62,7 @@ export class Reporte06component implements OnInit {
     this.dataSource.paginator?.firstPage();
     if (!this.categoriaSeleccionada) {
       this.dataSource.data = [];
-      this.mensaje = 'Seleccione una categoría.';
+      this.mensaje = this.idioma.traducir('Seleccione una categoría.');
       return;
     }
 
@@ -70,13 +72,16 @@ export class Reporte06component implements OnInit {
     this.rS.buscarPorCategoria(this.categoriaSeleccionada).subscribe({
       next: (data) => {
         this.dataSource.data = [...data];
-        this.mensaje = data.length === 0 ? 'No se encontraron reportes para esta categoría.' : '';
+        this.mensaje =
+          data.length === 0
+            ? this.idioma.traducir('No se encontraron reportes para esta categoría.')
+            : '';
         this.cdr.detectChanges();
       },
       error: (error) => {
-        console.error('Error al buscar por categoría:', error);
+        console.error(this.idioma.traducir('Error al buscar por categoría:'), error);
         this.dataSource.data = [];
-        this.mensaje = 'Error al realizar la búsqueda.';
+        this.mensaje = this.idioma.traducir('Error al realizar la búsqueda.');
         this.cdr.detectChanges();
       },
     });

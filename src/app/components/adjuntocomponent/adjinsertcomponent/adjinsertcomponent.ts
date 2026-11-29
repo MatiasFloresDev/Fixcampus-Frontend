@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -34,6 +35,7 @@ export class Adjinsertcomponent implements OnInit {
   mensajeReportes = '';
 
   constructor(
+    public idioma: Idiomaservice,
     private fb: FormBuilder,
     private service: Adjuntoservice,
     private reporteService: Reporteservice,
@@ -43,7 +45,10 @@ export class Adjinsertcomponent implements OnInit {
   ) {
     this.form = this.fb.group({
       reporteId: [null as number | null, Validators.required],
-      nombreArchivo: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(255)]],
+      nombreArchivo: [
+        '',
+        [Validators.required, Validators.pattern(/\S/), Validators.maxLength(255)],
+      ],
       urlArchivo: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(500)]],
       tipoArchivo: ['', [Validators.maxLength(100)]],
     });
@@ -61,7 +66,7 @@ export class Adjinsertcomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeReportes = 'No se pudieron cargar los reportes.';
+        this.mensajeReportes = this.idioma.traducir('No se pudieron cargar los reportes.');
         this.cdr.markForCheck();
       },
     });
@@ -70,7 +75,7 @@ export class Adjinsertcomponent implements OnInit {
   guardar(): void {
     if (this.guardando || !this.reportesCargados) return;
     if (this.form.invalid) {
-      this.mensaje = 'Revise los campos del formulario.';
+      this.mensaje = this.idioma.traducir('Revise los campos del formulario.');
       return;
     }
     const dto: AdjuntoDTOInsert = {
@@ -87,9 +92,14 @@ export class Adjinsertcomponent implements OnInit {
       },
       error: (error) => {
         this.guardando = false;
-        this.mensaje = 'No se pudo guardar el adjunto.';
-        if (error.error?.message === 'Un reporte puede tener como máximo 3 evidencias') {
-          this.mensaje = 'Este reporte ya tiene tres adjuntos. No se pueden registrar más.';
+        this.mensaje = this.idioma.traducir('No se pudo guardar el adjunto.');
+        if (
+          error.error?.message ===
+          this.idioma.traducir('Un reporte puede tener como máximo 3 evidencias')
+        ) {
+          this.mensaje = this.idioma.traducir(
+            'Este reporte ya tiene tres adjuntos. No se pueden registrar más.',
+          );
         }
         this.cdr.markForCheck();
       },

@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -36,6 +37,7 @@ export class Reporte10component implements OnInit {
   }
 
   constructor(
+    public idioma: Idiomaservice,
     private uS: Usuarioservice,
     private cdr: ChangeDetectorRef,
   ) {}
@@ -43,13 +45,11 @@ export class Reporte10component implements OnInit {
   ngOnInit(): void {
     this.uS.listar().subscribe({
       next: (data) => {
-        this.nombres = Array.from(
-          new Set(data.map((u) => u.nombre.trim()).filter(Boolean)),
-        ).sort();
+        this.nombres = Array.from(new Set(data.map((u) => u.nombre.trim()).filter(Boolean))).sort();
         this.cdr.detectChanges();
       },
       error: () => {
-        this.mensaje = 'No se pudieron cargar los nombres de usuarios.';
+        this.mensaje = this.idioma.traducir('No se pudieron cargar los nombres de usuarios.');
         this.cdr.detectChanges();
       },
     });
@@ -59,7 +59,7 @@ export class Reporte10component implements OnInit {
     this.dataSource.paginator?.firstPage();
     if (!this.nombreSeleccionado) {
       this.dataSource.data = [];
-      this.mensaje = 'Seleccione un nombre para buscar.';
+      this.mensaje = this.idioma.traducir('Seleccione un nombre para buscar.');
       return;
     }
 
@@ -69,13 +69,16 @@ export class Reporte10component implements OnInit {
     this.uS.buscarPorNombre(this.nombreSeleccionado).subscribe({
       next: (data) => {
         this.dataSource.data = [...data];
-        this.mensaje = data.length === 0 ? 'No se encontraron usuarios con ese nombre.' : '';
+        this.mensaje =
+          data.length === 0
+            ? this.idioma.traducir('No se encontraron usuarios con ese nombre.')
+            : '';
         this.cdr.detectChanges();
       },
       error: (error) => {
-        console.error('Error al buscar usuarios por nombre:', error);
+        console.error(this.idioma.traducir('Error al buscar usuarios por nombre:'), error);
         this.dataSource.data = [];
-        this.mensaje = 'Error al realizar la búsqueda.';
+        this.mensaje = this.idioma.traducir('Error al realizar la búsqueda.');
         this.cdr.detectChanges();
       },
     });

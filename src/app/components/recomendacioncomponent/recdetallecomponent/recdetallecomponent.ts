@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -24,6 +25,7 @@ export class Recdetallecomponent implements OnInit {
   mensajeReporte = '';
 
   constructor(
+    public idioma: Idiomaservice,
     private service: Recomendacionservice,
     private reporteService: Reporteservice,
     private route: ActivatedRoute,
@@ -40,7 +42,7 @@ export class Recdetallecomponent implements OnInit {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     if (!Number.isInteger(id) || id <= 0) {
       this.cargando = false;
-      this.mensaje = 'El ID del registro no es válido.';
+      this.mensaje = this.idioma.traducir('El ID del registro no es válido.');
       return;
     }
     this.service.buscarPorId(id).subscribe({
@@ -52,7 +54,7 @@ export class Recdetallecomponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-        this.mensaje = 'No se pudo cargar la recomendación.';
+        this.mensaje = this.idioma.traducir('No se pudo cargar la recomendación.');
         this.cdr.markForCheck();
       },
     });
@@ -65,7 +67,7 @@ export class Recdetallecomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeReporte = 'No se pudo cargar el título del reporte.';
+        this.mensajeReporte = this.idioma.traducir('No se pudo cargar el título del reporte.');
         this.cdr.markForCheck();
       },
     });
@@ -73,7 +75,9 @@ export class Recdetallecomponent implements OnInit {
 
   eliminar(): void {
     if (!this.registro || this.eliminando) return;
-    const confirmado = confirm('¿Eliminar esta recomendación? Esta acción no se puede deshacer.');
+    const confirmado = confirm(
+      this.idioma.traducir('¿Eliminar esta recomendación? Esta acción no se puede deshacer.'),
+    );
     if (!confirmado) {
       return;
     }
@@ -85,7 +89,7 @@ export class Recdetallecomponent implements OnInit {
       },
       error: () => {
         this.eliminando = false;
-        this.mensaje = 'No se pudo eliminar la recomendación.';
+        this.mensaje = this.idioma.traducir('No se pudo eliminar la recomendación.');
         this.cdr.markForCheck();
       },
     });

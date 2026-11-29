@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -49,6 +50,7 @@ export class Reporte09component implements OnInit {
   }
 
   constructor(
+    public idioma: Idiomaservice,
     private recS: Recomendacionservice,
     private reporteService: Reporteservice,
     private cdr: ChangeDetectorRef,
@@ -65,14 +67,14 @@ export class Reporte09component implements OnInit {
 
   nombreReporte(id: number): string {
     const reporte = this.reportes.find((r) => r.idReporte === id);
-    return reporte ? reporte.titulo : 'Reporte no disponible';
+    return reporte ? reporte.titulo : this.idioma.traducir('Reporte no disponible');
   }
 
   buscar(): void {
     this.dataSource.paginator?.firstPage();
     if (!this.prioridadSeleccionada) {
       this.dataSource.data = [];
-      this.mensaje = 'Seleccione una prioridad sugerida.';
+      this.mensaje = this.idioma.traducir('Seleccione una prioridad sugerida.');
       return;
     }
 
@@ -83,13 +85,15 @@ export class Reporte09component implements OnInit {
       next: (data) => {
         this.dataSource.data = [...data];
         this.mensaje =
-          data.length === 0 ? 'No se encontraron recomendaciones con esa prioridad.' : '';
+          data.length === 0
+            ? this.idioma.traducir('No se encontraron recomendaciones con esa prioridad.')
+            : '';
         this.cdr.detectChanges();
       },
       error: (error) => {
-        console.error('Error al buscar recomendaciones:', error);
+        console.error(this.idioma.traducir('Error al buscar recomendaciones:'), error);
         this.dataSource.data = [];
-        this.mensaje = 'Error al realizar la búsqueda.';
+        this.mensaje = this.idioma.traducir('Error al realizar la búsqueda.');
         this.cdr.detectChanges();
       },
     });

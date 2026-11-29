@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -14,7 +15,14 @@ import { Loginservice } from '../../../services/loginservice';
 @Component({
   selector: 'app-adjlistcomponent',
   standalone: true,
-  imports: [DatePipe, RouterLink, MatTableModule, MatPaginatorModule, MatButtonModule, MatIconModule],
+  imports: [
+    DatePipe,
+    RouterLink,
+    MatTableModule,
+    MatPaginatorModule,
+    MatButtonModule,
+    MatIconModule,
+  ],
   templateUrl: './adjlistcomponent.html',
   styleUrl: './adjlistcomponent.css',
 })
@@ -41,6 +49,7 @@ export class Adjlistcomponent implements OnInit {
   }
 
   constructor(
+    public idioma: Idiomaservice,
     private service: Adjuntoservice,
     private reporteService: Reporteservice,
     private loginService: Loginservice,
@@ -71,7 +80,7 @@ export class Adjlistcomponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-        this.mensaje = 'No se pudieron cargar los registros de adjuntos.';
+        this.mensaje = this.idioma.traducir('No se pudieron cargar los registros de adjuntos.');
         this.cdr.markForCheck();
       },
     });
@@ -84,7 +93,9 @@ export class Adjlistcomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeReportes = 'No se pudieron cargar los títulos de los reportes.';
+        this.mensajeReportes = this.idioma.traducir(
+          'No se pudieron cargar los títulos de los reportes.',
+        );
         this.cdr.markForCheck();
       },
     });
@@ -92,12 +103,14 @@ export class Adjlistcomponent implements OnInit {
 
   nombreReporte(id: number): string {
     const reporte = this.reportes.find((reporte) => reporte.idReporte === id);
-    return reporte ? reporte.titulo : 'Reporte no disponible';
+    return reporte ? reporte.titulo : this.idioma.traducir('Reporte no disponible');
   }
 
   eliminar(registro: AdjuntoDTOList): void {
     if (this.eliminando) return;
-    const confirmado = confirm('¿Eliminar este adjunto? Esta acción no se puede deshacer.');
+    const confirmado = confirm(
+      this.idioma.traducir('¿Eliminar este adjunto? Esta acción no se puede deshacer.'),
+    );
     if (!confirmado) {
       return;
     }
@@ -110,7 +123,7 @@ export class Adjlistcomponent implements OnInit {
       },
       error: () => {
         this.eliminando = false;
-        this.mensaje = 'No se pudo eliminar el adjunto.';
+        this.mensaje = this.idioma.traducir('No se pudo eliminar el adjunto.');
         this.cdr.markForCheck();
       },
     });

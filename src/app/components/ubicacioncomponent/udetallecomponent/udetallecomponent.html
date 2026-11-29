@@ -1,13 +1,15 @@
 <section class="ubicacion-detalle">
   <h1>
-    Detalle de la ubicación
+    {{ idioma.traducir('Detalle de la ubicación') }}
     @if (registro) {
       #{{ registro.idUbicacion }}
     }
   </h1>
   <div class="ubicacion-detalle__acciones">
     @if (registro && esAdmin) {
-      <a mat-flat-button [routerLink]="['/ubicaciones/editar', registro.idUbicacion]">Editar</a>
+      <a mat-flat-button [routerLink]="['/ubicaciones/editar', registro.idUbicacion]">{{
+        idioma.traducir('Editar')
+      }}</a>
       <button
         mat-stroked-button
         type="button"
@@ -15,41 +17,45 @@
         (click)="eliminar()"
         [disabled]="eliminando"
       >
-        {{ eliminando ? 'Eliminando…' : 'Eliminar' }}
+        {{ idioma.traducir(eliminando ? 'Eliminando…' : 'Eliminar') }}
       </button>
     }
-    <a mat-stroked-button routerLink="/ubicaciones/listar">Volver</a>
+    <a mat-stroked-button routerLink="/ubicaciones/listar">{{ idioma.traducir('Volver') }}</a>
   </div>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
   @if (cargando) {
-    <p role="status">Cargando registro…</p>
+    <p role="status">{{ idioma.traducir('Cargando registro…') }}</p>
   }
   @if (registro) {
     <div class="ubicacion-detalle__datos">
       <div class="ubicacion-detalle__campo">
-        <strong class="ubicacion-detalle__etiqueta">ID</strong>
+        <strong class="ubicacion-detalle__etiqueta">{{ idioma.traducir('ID') }}</strong>
         <span class="ubicacion-detalle__valor">{{ registro.idUbicacion }}</span>
       </div>
       <div class="ubicacion-detalle__campo">
-        <strong class="ubicacion-detalle__etiqueta">Campus</strong>
+        <strong class="ubicacion-detalle__etiqueta">{{ idioma.traducir('Campus') }}</strong>
         <span class="ubicacion-detalle__valor">{{ registro.campus }}</span>
       </div>
       <div class="ubicacion-detalle__campo">
-        <strong class="ubicacion-detalle__etiqueta">Edificio</strong>
+        <strong class="ubicacion-detalle__etiqueta">{{ idioma.traducir('Edificio') }}</strong>
         <span class="ubicacion-detalle__valor">{{ registro.edificio }}</span>
       </div>
       <div class="ubicacion-detalle__campo">
-        <strong class="ubicacion-detalle__etiqueta">Piso</strong>
-        <span class="ubicacion-detalle__valor">{{ registro.piso ?? 'Sin especificar' }}</span>
+        <strong class="ubicacion-detalle__etiqueta">{{ idioma.traducir('Piso') }}</strong>
+        <span class="ubicacion-detalle__valor">{{
+          idioma.traducir(registro.piso ?? 'Sin especificar')
+        }}</span>
       </div>
       <div class="ubicacion-detalle__campo">
-        <strong class="ubicacion-detalle__etiqueta">Zona</strong>
-        <span class="ubicacion-detalle__valor">{{ registro.zona || 'Sin especificar' }}</span>
+        <strong class="ubicacion-detalle__etiqueta">{{ idioma.traducir('Zona') }}</strong>
+        <span class="ubicacion-detalle__valor">{{
+          idioma.traducir(registro.zona || 'Sin especificar')
+        }}</span>
       </div>
       <div class="ubicacion-detalle__campo">
-        <strong class="ubicacion-detalle__etiqueta">Tipo</strong>
+        <strong class="ubicacion-detalle__etiqueta">{{ idioma.traducir('Tipo') }}</strong>
         <span class="ubicacion-detalle__valor">{{ registro.tipo }}</span>
       </div>
     </div>

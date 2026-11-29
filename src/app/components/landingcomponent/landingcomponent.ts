@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../services/idiomaservice';
 import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -13,6 +14,7 @@ import { Loginservice } from '../../services/loginservice';
 })
 export class Landingcomponent implements OnInit {
   constructor(
+    public idioma: Idiomaservice,
     private readonly loginService: Loginservice,
     private readonly router: Router,
   ) {}

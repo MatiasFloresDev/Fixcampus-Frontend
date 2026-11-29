@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -23,6 +24,7 @@ export class Usudetallecomponent implements OnInit {
   mensaje = '';
 
   constructor(
+    public idioma: Idiomaservice,
     private service: Usuarioservice,
     private rolService: Rolservice,
     private route: ActivatedRoute,
@@ -34,7 +36,7 @@ export class Usudetallecomponent implements OnInit {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     if (!Number.isInteger(id) || id <= 0) {
       this.cargando = false;
-      this.mensaje = 'El ID del registro no es válido.';
+      this.mensaje = this.idioma.traducir('El ID del registro no es válido.');
       return;
     }
     this.service.buscarPorId(id).subscribe({
@@ -46,7 +48,7 @@ export class Usudetallecomponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-        this.mensaje = 'No se pudo cargar el registro.';
+        this.mensaje = this.idioma.traducir('No se pudo cargar el registro.');
         this.cdr.markForCheck();
       },
     });
@@ -59,7 +61,7 @@ export class Usudetallecomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeRol = 'No se pudo cargar el nombre del rol.';
+        this.mensajeRol = this.idioma.traducir('No se pudo cargar el nombre del rol.');
         this.cdr.markForCheck();
       },
     });
@@ -70,7 +72,9 @@ export class Usudetallecomponent implements OnInit {
       return;
     }
 
-    const confirmado = confirm('¿Eliminar este usuario? Esta acción no se puede deshacer.');
+    const confirmado = confirm(
+      this.idioma.traducir('¿Eliminar este usuario? Esta acción no se puede deshacer.'),
+    );
 
     if (!confirmado) {
       return;
@@ -84,7 +88,7 @@ export class Usudetallecomponent implements OnInit {
       },
       error: () => {
         this.eliminando = false;
-        this.mensaje = 'No se pudo eliminar el usuario.';
+        this.mensaje = this.idioma.traducir('No se pudo eliminar el usuario.');
         this.cdr.markForCheck();
       },
     });

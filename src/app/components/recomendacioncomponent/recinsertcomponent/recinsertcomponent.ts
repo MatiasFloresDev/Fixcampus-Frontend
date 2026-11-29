@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -42,6 +43,7 @@ export class Recinsertcomponent implements OnInit {
   ];
 
   constructor(
+    public idioma: Idiomaservice,
     private fb: FormBuilder,
     private service: Recomendacionservice,
     private reporteService: Reporteservice,
@@ -51,7 +53,10 @@ export class Recinsertcomponent implements OnInit {
   ) {
     this.form = this.fb.group({
       reporteId: [null as number | null, Validators.required],
-      tituloSugerido: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(200)]],
+      tituloSugerido: [
+        '',
+        [Validators.required, Validators.pattern(/\S/), Validators.maxLength(200)],
+      ],
       resumen: ['', [Validators.required, Validators.pattern(/\S/)]],
       prioridadSugerida: ['', Validators.required],
       justificacion: ['', [Validators.required, Validators.pattern(/\S/)]],
@@ -66,7 +71,7 @@ export class Recinsertcomponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: () => {
-        this.mensajeReportes = 'No se pudieron cargar los reportes.';
+        this.mensajeReportes = this.idioma.traducir('No se pudieron cargar los reportes.');
         this.cdr.markForCheck();
       },
     });
@@ -92,8 +97,9 @@ export class Recinsertcomponent implements OnInit {
       },
       error: () => {
         this.generandoIA = false;
-        this.mensaje =
-          'No se pudo generar la recomendación con IA. Verifique su API Key o complete manualmente.';
+        this.mensaje = this.idioma.traducir(
+          'No se pudo generar la recomendación con IA. Verifique su API Key o complete manualmente.',
+        );
         this.cdr.markForCheck();
       },
     });
@@ -102,7 +108,7 @@ export class Recinsertcomponent implements OnInit {
   guardar(): void {
     if (this.guardando || !this.reportesCargados) return;
     if (this.form.invalid) {
-      this.mensaje = 'Revise los campos del formulario.';
+      this.mensaje = this.idioma.traducir('Revise los campos del formulario.');
       return;
     }
     const dto: RecomendacionDTOInsert = {
@@ -120,9 +126,13 @@ export class Recinsertcomponent implements OnInit {
       },
       error: (error) => {
         this.guardando = false;
-        this.mensaje = 'No se pudo guardar la recomendación.';
-        if (error.error?.message === 'Este reporte ya tiene una recomendación') {
-          this.mensaje = 'Este reporte ya tiene una recomendación. Puede editar la existente.';
+        this.mensaje = this.idioma.traducir('No se pudo guardar la recomendación.');
+        if (
+          error.error?.message === this.idioma.traducir('Este reporte ya tiene una recomendación')
+        ) {
+          this.mensaje = this.idioma.traducir(
+            'Este reporte ya tiene una recomendación. Puede editar la existente.',
+          );
         }
         this.cdr.markForCheck();
       },

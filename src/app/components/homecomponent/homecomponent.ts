@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../services/idiomaservice';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -12,7 +13,10 @@ import { Loginservice } from '../../services/loginservice';
   styleUrl: './homecomponent.css',
 })
 export class Homecomponent {
-  constructor(private readonly loginService: Loginservice) {}
+  constructor(
+    public idioma: Idiomaservice,
+    private readonly loginService: Loginservice,
+  ) {}
 
   get username(): string {
     return this.loginService.getUsername();

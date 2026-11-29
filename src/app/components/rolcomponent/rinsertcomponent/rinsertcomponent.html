@@ -1,37 +1,45 @@
 <section class="rol-formulario">
-  <h1>Registrar rol</h1>
+  <h1>{{ idioma.traducir('Registrar rol') }}</h1>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
 
   <form [formGroup]="form" (ngSubmit)="guardar()" class="rol-formulario__campos">
     <mat-form-field appearance="outline">
-      <mat-label>Nombre</mat-label>
-      <input matInput formControlName="nombre" maxlength="50" placeholder="Ej. ROLE_SOPORTE" required />
-      <mat-error>Ingrese nombre sin dejar solo espacios (máximo 50 caracteres).</mat-error>
+      <mat-label>{{ idioma.traducir('Nombre') }}</mat-label>
+      <input
+        matInput
+        formControlName="nombre"
+        maxlength="50"
+        [placeholder]="idioma.traducir('Ej. ROLE_SOPORTE')"
+        required
+      />
+      <mat-error>{{
+        idioma.traducir('Ingrese nombre sin dejar solo espacios (máximo 50 caracteres).')
+      }}</mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <mat-label>Nivel de acceso</mat-label>
+      <mat-label>{{ idioma.traducir('Nivel de acceso') }}</mat-label>
       <mat-select formControlName="nivelAcceso" required>
         @for (n of nivelesAcceso; track n.value) {
-          <mat-option [value]="n.value">{{ n.viewValue }}</mat-option>
+          <mat-option [value]="n.value">{{ idioma.traducir(n.viewValue) }}</mat-option>
         }
       </mat-select>
-      <mat-error>Seleccione un nivel de acceso.</mat-error>
+      <mat-error>{{ idioma.traducir('Seleccione un nivel de acceso.') }}</mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <mat-label>Descripción (opcional)</mat-label>
+      <mat-label>{{ idioma.traducir('Descripción (opcional)') }}</mat-label>
       <textarea matInput formControlName="descripcion" maxlength="255" rows="3"></textarea>
-      <mat-error>Máximo 255 caracteres.</mat-error>
+      <mat-error>{{ idioma.traducir('Máximo 255 caracteres.') }}</mat-error>
     </mat-form-field>
 
     <div class="rol-formulario__acciones">
       <button mat-flat-button type="submit" [disabled]="guardando || form.invalid">
-        {{ guardando ? 'Guardando…' : 'Guardar' }}
+        {{ idioma.traducir(guardando ? 'Guardando…' : 'Guardar') }}
       </button>
-      <a mat-stroked-button routerLink="/roles/listar">Volver</a>
+      <a mat-stroked-button routerLink="/roles/listar">{{ idioma.traducir('Volver') }}</a>
     </div>
   </form>
 </section>

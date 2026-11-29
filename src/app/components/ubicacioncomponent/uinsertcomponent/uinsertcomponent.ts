@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -20,6 +21,7 @@ export class Uinsertcomponent {
   mensaje = '';
 
   constructor(
+    public idioma: Idiomaservice,
     private fb: FormBuilder,
     private service: Ubicacionservice,
     private router: Router,
@@ -37,7 +39,7 @@ export class Uinsertcomponent {
   guardar(): void {
     if (this.guardando) return;
     if (this.form.invalid) {
-      this.mensaje = 'Revise los campos del formulario.';
+      this.mensaje = this.idioma.traducir('Revise los campos del formulario.');
       return;
     }
     const dto: UbicacionDTOInsert = {
@@ -55,7 +57,7 @@ export class Uinsertcomponent {
       },
       error: () => {
         this.guardando = false;
-        this.mensaje = 'No se pudo guardar la ubicación.';
+        this.mensaje = this.idioma.traducir('No se pudo guardar la ubicación.');
         this.cdr.markForCheck();
       },
     });

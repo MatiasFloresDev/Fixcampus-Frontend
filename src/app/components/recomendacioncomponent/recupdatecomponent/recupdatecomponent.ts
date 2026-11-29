@@ -1,3 +1,4 @@
+import { Idiomaservice } from '../../../services/idiomaservice';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -36,6 +37,7 @@ export class Recupdatecomponent implements OnInit {
   ];
 
   constructor(
+    public idioma: Idiomaservice,
     private fb: FormBuilder,
     private service: Recomendacionservice,
     private route: ActivatedRoute,
@@ -43,7 +45,10 @@ export class Recupdatecomponent implements OnInit {
     private cdr: ChangeDetectorRef,
   ) {
     this.form = this.fb.group({
-      tituloSugerido: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(200)]],
+      tituloSugerido: [
+        '',
+        [Validators.required, Validators.pattern(/\S/), Validators.maxLength(200)],
+      ],
       resumen: ['', [Validators.required, Validators.pattern(/\S/)]],
       prioridadSugerida: ['', Validators.required],
       justificacion: ['', [Validators.required, Validators.pattern(/\S/)]],
@@ -54,7 +59,7 @@ export class Recupdatecomponent implements OnInit {
     this.id = Number(this.route.snapshot.paramMap.get('id'));
     if (!Number.isInteger(this.id) || this.id <= 0) {
       this.cargando = false;
-      this.mensaje = 'El ID del registro no es válido.';
+      this.mensaje = this.idioma.traducir('El ID del registro no es válido.');
       return;
     }
     this.service.buscarPorId(this.id).subscribe({
@@ -69,7 +74,7 @@ export class Recupdatecomponent implements OnInit {
       },
       error: () => {
         this.cargando = false;
-        this.mensaje = 'No se pudo cargar la recomendación.';
+        this.mensaje = this.idioma.traducir('No se pudo cargar la recomendación.');
         this.cdr.markForCheck();
       },
     });
@@ -78,7 +83,7 @@ export class Recupdatecomponent implements OnInit {
   guardar(): void {
     if (this.guardando || !this.encontrado) return;
     if (this.form.invalid) {
-      this.mensaje = 'Revise los campos del formulario.';
+      this.mensaje = this.idioma.traducir('Revise los campos del formulario.');
       return;
     }
     const dto: RecomendacionDTOUpdate = {
@@ -95,7 +100,7 @@ export class Recupdatecomponent implements OnInit {
       },
       error: () => {
         this.guardando = false;
-        this.mensaje = 'No se pudo guardar la recomendación.';
+        this.mensaje = this.idioma.traducir('No se pudo guardar la recomendación.');
         this.cdr.markForCheck();
       },
     });

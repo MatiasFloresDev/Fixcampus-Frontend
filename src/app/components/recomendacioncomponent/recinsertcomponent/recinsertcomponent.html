@@ -1,18 +1,18 @@
 <section class="recomendacion-formulario">
-  <h1>Registrar recomendación</h1>
+  <h1>{{ idioma.traducir('Registrar recomendación') }}</h1>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
-  <p>Solo se permite una recomendación por reporte.</p>
+  <p>{{ idioma.traducir('Solo se permite una recomendación por reporte.') }}</p>
   @if (mensajeReportes) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensajeReportes }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensajeReportes) }}</p>
   }
   @if (!reportesCargados && !mensajeReportes) {
-    <p role="status">Cargando reportes…</p>
+    <p role="status">{{ idioma.traducir('Cargando reportes…') }}</p>
   }
   <form [formGroup]="form" (ngSubmit)="guardar()" class="recomendacion-formulario__campos">
     <mat-form-field appearance="outline">
-      <mat-label>Reporte</mat-label>
+      <mat-label>{{ idioma.traducir('Reporte') }}</mat-label>
       <mat-select formControlName="reporteId" required>
         @for (reporte of reportes; track reporte.idReporte) {
           <mat-option [value]="reporte.idReporte">
@@ -20,9 +20,9 @@
           </mat-option>
         }
       </mat-select>
-      <mat-error>Seleccione un reporte.</mat-error>
+      <mat-error>{{ idioma.traducir('Seleccione un reporte.') }}</mat-error>
       @if (reportesCargados && reportes.length === 0) {
-        <mat-hint>No hay reportes disponibles.</mat-hint>
+        <mat-hint>{{ idioma.traducir('No hay reportes disponibles.') }}</mat-hint>
       }
     </mat-form-field>
 
@@ -34,36 +34,38 @@
         [disabled]="!form.value.reporteId || generandoIA || guardando"
       >
         <mat-icon>auto_awesome</mat-icon>
-        {{ generandoIA ? 'Generando con IA…' : 'Sugerir con IA' }}
+        {{ idioma.traducir(generandoIA ? 'Generando con IA…' : 'Sugerir con IA') }}
       </button>
     </div>
 
     <mat-form-field appearance="outline">
-      <mat-label>Título sugerido</mat-label>
+      <mat-label>{{ idioma.traducir('Título sugerido') }}</mat-label>
       <input matInput formControlName="tituloSugerido" maxlength="200" required />
-      <mat-error>Complete este campo sin dejar solo espacios. Máximo 200 caracteres.</mat-error>
+      <mat-error>{{
+        idioma.traducir('Complete este campo sin dejar solo espacios. Máximo 200 caracteres.')
+      }}</mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <mat-label>Resumen</mat-label>
+      <mat-label>{{ idioma.traducir('Resumen') }}</mat-label>
       <textarea matInput formControlName="resumen" required rows="3"></textarea>
-      <mat-error>Complete este campo sin dejar solo espacios.</mat-error>
+      <mat-error>{{ idioma.traducir('Complete este campo sin dejar solo espacios.') }}</mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <mat-label>Prioridad sugerida</mat-label>
+      <mat-label>{{ idioma.traducir('Prioridad sugerida') }}</mat-label>
       <mat-select formControlName="prioridadSugerida" required>
         @for (p of prioridades; track p.value) {
-          <mat-option [value]="p.value">{{ p.viewValue }}</mat-option>
+          <mat-option [value]="p.value">{{ idioma.traducir(p.viewValue) }}</mat-option>
         }
       </mat-select>
-      <mat-error>Seleccione una prioridad.</mat-error>
+      <mat-error>{{ idioma.traducir('Seleccione una prioridad.') }}</mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <mat-label>Justificación</mat-label>
+      <mat-label>{{ idioma.traducir('Justificación') }}</mat-label>
       <textarea matInput formControlName="justificacion" required rows="3"></textarea>
-      <mat-error>Complete este campo sin dejar solo espacios.</mat-error>
+      <mat-error>{{ idioma.traducir('Complete este campo sin dejar solo espacios.') }}</mat-error>
     </mat-form-field>
 
     <div class="recomendacion-formulario__acciones">
@@ -72,9 +74,11 @@
         type="submit"
         [disabled]="guardando || generandoIA || form.invalid || !reportesCargados"
       >
-        {{ guardando ? 'Guardando…' : 'Guardar' }}
+        {{ idioma.traducir(guardando ? 'Guardando…' : 'Guardar') }}
       </button>
-      <a mat-stroked-button routerLink="/recomendaciones/listar">Cancelar</a>
+      <a mat-stroked-button routerLink="/recomendaciones/listar">{{
+        idioma.traducir('Cancelar')
+      }}</a>
     </div>
   </form>
 </section>

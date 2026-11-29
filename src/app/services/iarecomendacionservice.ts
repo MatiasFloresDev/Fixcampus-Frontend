@@ -1,3 +1,4 @@
+import { Idiomaservice } from './idiomaservice';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { map, Observable, retry } from 'rxjs';
@@ -12,7 +13,10 @@ export interface SugerenciaRecomendacionIA {
 
 @Injectable({ providedIn: 'root' })
 export class Iarecomendacionservice {
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private idioma: Idiomaservice,
+  ) {}
 
   generarSugerencia(titulo: string, descripcion: string): Observable<SugerenciaRecomendacionIA> {
     const prompt = `Eres un especialista en mantenimiento de infraestructura universitaria en FixCampus.
@@ -26,7 +30,8 @@ Analiza la siguiente incidencia y responde ÚNICAMENTE con un objeto JSON válid
 
 Incidencia:
 - Título: ${titulo}
-- Descripción: ${descripcion}`;
+- Descripción: ${descripcion}
+Idioma de los textos de la respuesta: ${this.idioma.idioma === 'en_US' ? 'inglés' : 'español'}. Conserva las claves JSON y los valores ALTA, MEDIA o BAJA.`;
 
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',

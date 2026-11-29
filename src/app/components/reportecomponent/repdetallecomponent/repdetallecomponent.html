@@ -1,13 +1,15 @@
 <section class="reporte-detalle">
   <h1>
-    Detalle del reporte
+    {{ idioma.traducir('Detalle del reporte') }}
     @if (registro) {
       #{{ registro.idReporte }}
     }
   </h1>
   <div class="reporte-detalle__acciones">
     @if (registro && esAdmin) {
-      <a mat-flat-button [routerLink]="['/reportes/editar', registro.idReporte]">Editar</a>
+      <a mat-flat-button [routerLink]="['/reportes/editar', registro.idReporte]">{{
+        idioma.traducir('Editar')
+      }}</a>
       <button
         mat-stroked-button
         type="button"
@@ -15,88 +17,122 @@
         (click)="eliminar()"
         [disabled]="eliminando || comentarioEnProceso"
       >
-        {{ eliminando ? 'Eliminando…' : 'Eliminar' }}
+        {{ idioma.traducir(eliminando ? 'Eliminando…' : 'Eliminar') }}
       </button>
     }
-    <a mat-stroked-button routerLink="/reportes/listar">Volver</a>
+    <a mat-stroked-button routerLink="/reportes/listar">{{ idioma.traducir('Volver') }}</a>
   </div>
   @if (mensaje) {
-    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensaje }}</p>
+    <p class="fc-mensaje fc-mensaje--error" role="alert">{{ idioma.traducir(mensaje) }}</p>
   }
   @if (cargando) {
-    <p role="status">Cargando reporte…</p>
+    <p role="status">{{ idioma.traducir('Cargando reporte…') }}</p>
   }
   @if (registro) {
     @if (mensajeRelaciones) {
-      <p class="fc-mensaje fc-mensaje--error" role="alert">{{ mensajeRelaciones }}</p>
+      <p class="fc-mensaje fc-mensaje--error" role="alert">
+        {{ idioma.traducir(mensajeRelaciones) }}
+      </p>
     }
     <div class="reporte-detalle__datos">
       <div class="reporte-detalle__campo">
-        <strong class="reporte-detalle__etiqueta">ID</strong>
+        <strong class="reporte-detalle__etiqueta">{{ idioma.traducir('ID') }}</strong>
         <span>{{ registro.idReporte }}</span>
       </div>
       <div class="reporte-detalle__campo">
-        <strong class="reporte-detalle__etiqueta">Título</strong>
+        <strong class="reporte-detalle__etiqueta">{{ idioma.traducir('Título') }}</strong>
         <span>{{ registro.titulo }}</span>
       </div>
       <div class="reporte-detalle__campo">
-        <strong class="reporte-detalle__etiqueta">Descripción</strong>
+        <strong class="reporte-detalle__etiqueta">{{ idioma.traducir('Descripción') }}</strong>
         <span class="reporte-detalle__texto">{{ registro.descripcion }}</span>
       </div>
       <div class="reporte-detalle__campo">
-        <strong class="reporte-detalle__etiqueta">Categoría</strong>
-        <span>{{ categoria?.nombre || 'Categoría no disponible' }}</span>
+        <strong class="reporte-detalle__etiqueta">{{ idioma.traducir('Categoría') }}</strong>
+        <span>{{ idioma.traducir(categoria?.nombre || 'Categoría no disponible') }}</span>
       </div>
       <div class="reporte-detalle__campo">
-        <strong class="reporte-detalle__etiqueta">Ubicación</strong>
+        <strong class="reporte-detalle__etiqueta">{{ idioma.traducir('Ubicación') }}</strong>
         @if (ubicacion) {
-          <p>Campus: {{ ubicacion.campus }} · Edificio: {{ ubicacion.edificio }}</p>
-          <p>Piso: {{ ubicacion.piso ?? 'Sin especificar' }}</p>
-          <p>Zona: {{ ubicacion.zona || 'Sin especificar' }} · Tipo: {{ ubicacion.tipo }}</p>
+          <p>
+            {{ idioma.traducir('Campus:') }} {{ ubicacion.campus }}
+            {{ idioma.traducir('· Edificio:') }} {{ ubicacion.edificio }}
+          </p>
+          <p>
+            {{ idioma.traducir('Piso:') }}
+            {{ idioma.traducir(ubicacion.piso ?? 'Sin especificar') }}
+          </p>
+          <p>
+            {{ idioma.traducir('Zona:') }}
+            {{ idioma.traducir(ubicacion.zona || 'Sin especificar') }}
+            {{ idioma.traducir('· Tipo:') }} {{ ubicacion.tipo }}
+          </p>
         } @else {
-          <span>Descripción de ubicación no disponible.</span>
+          <span>{{ idioma.traducir('Descripción de ubicación no disponible.') }}</span>
         }
       </div>
       <div class="reporte-detalle__campo">
-        <strong class="reporte-detalle__etiqueta">Detalle de ubicación</strong>
-        <span>{{ registro.detalleUbicacion || 'Sin especificar' }}</span>
+        <strong class="reporte-detalle__etiqueta">{{
+          idioma.traducir('Detalle de ubicación')
+        }}</strong>
+        <span>{{ idioma.traducir(registro.detalleUbicacion || 'Sin especificar') }}</span>
       </div>
       @if (esAdmin) {
         <div class="reporte-detalle__campo">
-          <strong class="reporte-detalle__etiqueta">Autor</strong>
+          <strong class="reporte-detalle__etiqueta">{{ idioma.traducir('Autor') }}</strong>
           <span>{{ nombreUsuario(registro.usuarioReportanteId) }}</span>
         </div>
         <div class="reporte-detalle__campo">
-          <strong class="reporte-detalle__etiqueta">Técnico asignado</strong>
+          <strong class="reporte-detalle__etiqueta">{{
+            idioma.traducir('Técnico asignado')
+          }}</strong>
           @if (registro.tecnicoAsignadoId !== null) {
             <span>{{ nombreUsuario(registro.tecnicoAsignadoId) }}</span>
           } @else {
-            <span>Sin asignar</span>
+            <span>{{ idioma.traducir('Sin asignar') }}</span>
           }
         </div>
       }
       <div class="reporte-detalle__campo">
-        <strong class="reporte-detalle__etiqueta">Prioridad</strong>
-        <span>{{ registro.prioridad || 'Sin asignar' }}</span>
+        <strong class="reporte-detalle__etiqueta">{{ idioma.traducir('Prioridad') }}</strong>
+        <span>{{ idioma.traducir(registro.prioridad || 'Sin asignar') }}</span>
       </div>
       <div class="reporte-detalle__campo">
-        <strong class="reporte-detalle__etiqueta">Estado</strong>
-        <span>{{ registro.estado }}</span>
+        <strong class="reporte-detalle__etiqueta">{{ idioma.traducir('Estado') }}</strong>
+        <span>{{ idioma.traducir(registro.estado) }}</span>
       </div>
       <div class="reporte-detalle__campo">
-        <strong class="reporte-detalle__etiqueta">Fecha de creación</strong>
-        <span>{{ registro.fechaCreacion | date: 'dd/MM/yyyy HH:mm' }}</span>
+        <strong class="reporte-detalle__etiqueta">{{
+          idioma.traducir('Fecha de creación')
+        }}</strong>
+        <span>{{ idioma.traducir(registro.fechaCreacion | date: 'dd/MM/yyyy HH:mm') }}</span>
       </div>
       <div class="reporte-detalle__campo">
-        <strong class="reporte-detalle__etiqueta">Fecha de asignación</strong>
+        <strong class="reporte-detalle__etiqueta">{{
+          idioma.traducir('Fecha de asignación')
+        }}</strong>
         <span>
-          {{ registro.fechaAsignacion ? (registro.fechaAsignacion | date: 'dd/MM/yyyy HH:mm') : 'Sin asignar' }}
+          {{
+            idioma.traducir(
+              registro.fechaAsignacion
+                ? (registro.fechaAsignacion | date: 'dd/MM/yyyy HH:mm')
+                : 'Sin asignar'
+            )
+          }}
         </span>
       </div>
       <div class="reporte-detalle__campo">
-        <strong class="reporte-detalle__etiqueta">Fecha de resolución</strong>
+        <strong class="reporte-detalle__etiqueta">{{
+          idioma.traducir('Fecha de resolución')
+        }}</strong>
         <span>
-          {{ registro.fechaResolucion ? (registro.fechaResolucion | date: 'dd/MM/yyyy HH:mm') : 'Sin resolver' }}
+          {{
+            idioma.traducir(
+              registro.fechaResolucion
+                ? (registro.fechaResolucion | date: 'dd/MM/yyyy HH:mm')
+                : 'Sin resolver'
+            )
+          }}
         </span>
       </div>
     </div>
