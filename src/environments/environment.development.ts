@@ -7,5 +7,6 @@ export const environment = {
   emailJsServiceId: 'service_6wpejlh',
   emailJsTemplateId: 'template_jtyjtym',
   emailJsPublicKey: 'IL2_C0mxQ806699L0',
-  correoAdminNotificaciones: 'yair.lender06@gmail.com',
+  correoAdminNotificaciones:
+    'yair.lender06@gmail.com, u202419277@upc.edu.pe, joseponcemuedas100@gmail.com, jeffreydt3012@gmail.com, matiasgff26082006@gmail.com',
 };
