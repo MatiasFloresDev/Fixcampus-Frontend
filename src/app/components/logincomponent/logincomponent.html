@@ -32,6 +32,17 @@
       }
     </mat-form-field>
 
+    <div class="login-card__terminos">
+      <mat-checkbox formControlName="aceptaTerminos">
+        Acepto los términos y condiciones
+      </mat-checkbox>
+      @if (form.controls.aceptaTerminos.touched && form.controls.aceptaTerminos.invalid) {
+        <p class="fc-mensaje fc-mensaje--error login-card__terminos-error" role="alert">
+          Debes aceptar los términos y condiciones para ingresar.
+        </p>
+      }
+    </div>
+
     @if (errorMessage) {
       <p class="fc-mensaje fc-mensaje--error" role="alert">{{ errorMessage }}</p>
     }
