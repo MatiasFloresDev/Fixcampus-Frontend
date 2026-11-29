@@ -1,4 +1,4 @@
-<a class="fc-saltar" href="#contenido">{{ idioma.traducir('Ir al contenido') }}</a>
+<a class="fc-saltar" [href]="router.url.split('#')[0] + '#contenido'">{{ idioma.traducir('Ir al contenido') }}</a>
 <app-menucomponent></app-menucomponent>
 <main class="fc-contenido" id="contenido" tabindex="-1"><router-outlet></router-outlet></main>
 

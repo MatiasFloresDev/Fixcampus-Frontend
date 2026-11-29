@@ -1,6 +1,6 @@
 import { Idiomaservice } from './services/idiomaservice';
 import { Component } from '@angular/core';
-import { RouterOutlet, RouterLink } from '@angular/router';
+import { RouterOutlet, RouterLink, Router } from '@angular/router';
 import { Menucomponent } from './components/menucomponent/menucomponent';
 
 @Component({
@@ -11,5 +11,5 @@ import { Menucomponent } from './components/menucomponent/menucomponent';
   templateUrl: './app.html',
 })
 export class App {
-  constructor(public idioma: Idiomaservice) {}
+  constructor(public idioma: Idiomaservice, public router: Router) {}
 }

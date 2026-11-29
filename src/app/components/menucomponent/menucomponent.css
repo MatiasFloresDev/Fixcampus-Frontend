@@ -55,17 +55,16 @@
   }
 }
 .menu__idioma {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px;
-  font-size: 13px;
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--fc-verde-oscuro);
+  color: var(--fc-blanco);
+  font-size: 14px;
 }
-.menu__idioma select {
-  padding: 6px 8px;
-  border: 1px solid #7c9390;
-  border-radius: 4px;
-  background: white;
-  color: #153936;
-  max-width: 125px;
+
+@media (max-width: 600px) {
+  .menu__marca { width: 100%; justify-content: center; }
+  .menu__navegacion--publica { width: auto; }
 }

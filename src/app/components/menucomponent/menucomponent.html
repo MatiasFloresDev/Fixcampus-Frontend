@@ -29,23 +29,32 @@
         </button>
       </nav>
     } @else {
-      <nav class="menu__navegacion" [attr.aria-label]="idioma.traducir('Navegación principal')">
+      <nav class="menu__navegacion menu__navegacion--publica" [attr.aria-label]="idioma.traducir('Navegación principal')">
         <a mat-flat-button routerLink="/login">{{ idioma.traducir('Iniciar sesión') }}</a>
       </nav>
     }
-    <label class="menu__idioma"
-      >{{ idioma.traducir('Idioma') }}
-      <select
-        #selectorIdioma
-        [value]="idioma.idioma"
-        (change)="idioma.cambiarIdioma(selectorIdioma.value)"
-        [attr.aria-label]="idioma.traducir('Idioma')"
-      >
-        <option value="es_419">{{ idioma.traducir('Español') }}</option>
-        <option value="en_US">{{ idioma.traducir('English') }}</option>
-      </select>
-    </label>
+    <button
+      mat-flat-button
+      class="menu__idioma"
+      type="button"
+      [matMenuTriggerFor]="idiomasMenu"
+      [attr.aria-label]="idioma.traducir('Idioma')"
+    >
+      <mat-icon>language</mat-icon>
+      {{ idioma.idioma === 'en_US' ? 'English' : 'Español' }}
+    </button>
   </mat-toolbar>
+
+  <mat-menu #idiomasMenu="matMenu">
+    <button mat-menu-item type="button" (click)="idioma.cambiarIdioma('es_419')">
+      <mat-icon>{{ idioma.idioma === 'es_419' ? 'check' : 'language' }}</mat-icon>
+      Español
+    </button>
+    <button mat-menu-item type="button" (click)="idioma.cambiarIdioma('en_US')">
+      <mat-icon>{{ idioma.idioma === 'en_US' ? 'check' : 'language' }}</mat-icon>
+      English
+    </button>
+  </mat-menu>
 
   <mat-menu #relacionados="matMenu">
     <a mat-menu-item routerLink="/comentarios/listar">{{ idioma.traducir('Comentarios') }}</a>
