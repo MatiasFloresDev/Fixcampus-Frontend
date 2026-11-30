@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -21,6 +21,7 @@ import { Loginservice } from '../../services/loginservice';
   styleUrl: './logincomponent.css',
 })
 export class Logincomponent {
+  private readonly cdr = inject(ChangeDetectorRef);
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(Loginservice);
   private readonly router = inject(Router);
@@ -64,6 +65,7 @@ export class Logincomponent {
         this.submitting = false;
         this.errorMessage =
           'No se pudo iniciar sesión. Verifica tu correo y contraseña e inténtalo nuevamente.';
+        this.cdr.markForCheck();
       },
     });
   }
